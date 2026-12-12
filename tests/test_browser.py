@@ -61,6 +61,20 @@ def test_browser_twin_and_field_plot(browser_page):
     page.wait_for_function("Number(document.querySelector('#flow').textContent) > 8")
     assert page.locator("#view").input_value() == "cutaway"
     assert page.locator("#lighting").input_value() == "day"
+    page.locator("#view").select_option("terrain")
+    page.get_by_text("Mabovo Mrima · measured elevation", exact=True).wait_for()
+    assert page.locator("#terrain-location").inner_text().endswith("m at pump")
+    assert "65 samples at 30 m spacing" in page.locator("#profile-summary").inner_text()
+    page.locator("#terrain-site").select_option("A/01/12")
+    page.get_by_text("Gazi Primary School · measured elevation", exact=True).wait_for()
+    assert "19 m at pump" in page.locator("#terrain-location").inner_text()
+    page.locator("#profile-axis").select_option("north")
+    assert "South–north section" in page.locator("#profile-summary").inner_text()
+    with page.expect_download() as downloaded:
+        page.locator("#profile-download").click()
+    path = downloaded.value.path()
+    rows = path.read_text().splitlines()
+    assert len(rows) == 66 and rows[33] == "0,0,0,18.8"
     page.locator("#field-view").select_option("availability")
     assert "reporting pumps" in page.locator("#field-caption").inner_text()
     assert not errors
@@ -68,6 +82,11 @@ def test_browser_twin_and_field_plot(browser_page):
     if screenshot_dir:
         target = Path(screenshot_dir)
         target.mkdir(parents=True, exist_ok=True)
+        page.locator("#terrain-site").select_option("B/63/14")
+        page.evaluate("window.scrollTo(0,0)")
+        page.screenshot(path=target / "twin-terrain.png", animations="disabled")
+        page.locator("#profile").screenshot(path=target / "terrain-profile.png", animations="disabled")
+        page.locator("#view").select_option("cutaway")
         page.evaluate("window.scrollTo(0,0)")
         page.screenshot(path=target / "twin-cutaway.png", animations="disabled")
         page.locator("#view").select_option("external")
@@ -91,6 +110,8 @@ def test_running_dashboard_browser(browser_page):
     page.get_by_text("Interactive 3D twin", exact=False).first.click()
     frame = page.frame_locator("iframe[title*='Afridev']")
     frame.get_by_text("8.48", exact=True).wait_for(timeout=30000)
+    frame.locator("#view").select_option("terrain")
+    frame.get_by_text("Mabovo Mrima · measured elevation", exact=True).wait_for()
     page.get_by_role("button", name="Engineering assistant").click()
     page.get_by_label("Ask about this project").fill("What is an anomaly?")
     page.get_by_role("button", name="Ask", exact=True).click()

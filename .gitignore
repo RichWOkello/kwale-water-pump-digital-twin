@@ -8,6 +8,7 @@ __pycache__/
 .streamlit/secrets.toml
 data/raw/*.part
 data/raw/bgs/
+data/raw/terrain/
 outputs/*.part
 outputs/presentation-preview/
 outputs/observations.csv

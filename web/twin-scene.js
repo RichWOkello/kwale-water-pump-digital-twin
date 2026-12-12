@@ -23,10 +23,12 @@
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(36, 1, .05, 80);
-  const sunlight = new THREE.DirectionalLight(0xfff1d5, 2.5);
+  const terrainRenderer = globalThis.KwaleTerrainRender;
+  const relief = globalThis.KwaleRelief;
+  const sunlight = new THREE.DirectionalLight(0xffedce, 2.5);
   sunlight.position.set(-4, 7, 5);
   sunlight.castShadow = true;
-  sunlight.shadow.mapSize.set(1024, 1024);
+  sunlight.shadow.mapSize.set(2048, 2048);
   sunlight.shadow.camera.left = -5;
   sunlight.shadow.camera.right = 5;
   sunlight.shadow.camera.top = 5;
@@ -34,6 +36,9 @@
   sunlight.shadow.bias = -.0004;
   const ambient = new THREE.HemisphereLight(0xeaf6ff, 0x78674a, 2.1);
   scene.add(sunlight, ambient);
+  scene.environment = terrainRenderer.outdoorLight(renderer);
+  scene.background = new THREE.Color(0xc7e2ed);
+  scene.fog = new THREE.Fog(0xc7e2ed, 13, 38);
   const environment = new THREE.Group();
   const solids = new THREE.Group();
   scene.add(environment, solids);
@@ -61,16 +66,15 @@
   }
   const mat = (color, roughness=.65, metalness=0) =>
     new THREE.MeshStandardMaterial({color, roughness, metalness});
-  const steel = mat(0x7799a5, .36, .67);
-  const paint = mat(0x327a8f, .43, .48);
+  const steel = mat(0x9eacb0, .43, .71);
+  const paint = mat(0x315b64, .52, .37);
   const brass = mat(0xb78b41, .33, .56);
   const pvc = mat(0xf0e7d3);
   const rubber = mat(0x35444b);
   const water = new THREE.MeshStandardMaterial({color:0x35bdec, roughness:.22,
     metalness:.1, transparent:true, opacity:.72, depthWrite:false});
-  const concrete = new THREE.MeshStandardMaterial({map:texture([153,157,149], 54, 3), roughness:.94});
-  const earth = new THREE.MeshStandardMaterial({map:texture([133,107,66], 64, 11), roughness:1});
-  const leaf = mat(0x486a3f), stems = mat(0x62523a);
+  const concrete = terrainRenderer.surfaceMaterial("concrete", 1, request);
+  const earth = terrainRenderer.surfaceMaterial("ground", 1, request);
   const components = new Map();
   function part(name, origin, shell=false) {
     const group = new THREE.Group();
@@ -107,6 +111,13 @@
   tube(V(0,0,0), V(0,.8,0), .118, paint, housing);
   box([.42,.24,.26], steel, housing, V(.02,.86,0));
   box([.31,.055,.31], steel, housing, V(0,.02,0));
+  box([.455,.027,.286], steel, housing, V(.023,.993,0));
+  for (const x of [-.115,.115]) {
+    for (const z of [-.115,.115]) {
+      mesh(new THREE.CylinderGeometry(.016,.016,.014,6),steel,housing,V(x,.058,z));
+      mesh(new THREE.CylinderGeometry(.014,.014,.014,6),steel,housing,V(x+.025,1.014,z));
+    }
+  }
   const pivot = part("Pivot and bushes", V(.18,1.02,0));
   tube(V(0,0,-.19), V(0,0,.19), .043, steel, pivot);
   [ -.135, .135 ].forEach(z => tube(V(0,0,z-.018),V(0,0,z+.018),.062,brass,pivot));
@@ -151,9 +162,18 @@
   box([1.3,.08,.86], water, reservoir);
   const surface = new THREE.Group();
   const geology = new THREE.Group();
-  environment.add(surface, geology);
-  box([13,.17,7],earth,surface,V(0,-.175,-4.35));
-  const exteriorGround = box([13,.15,6],earth,surface,V(0,-.19,2.1));
+  const regional = new THREE.Group();
+  const centreMarker = new THREE.Group();
+  const terrainSurface = new THREE.Group();
+  let ground = null, cutGround = null;
+  environment.add(surface, geology, regional);
+  surface.add(terrainSurface);
+  regional.add(centreMarker);
+  const beacon = new THREE.MeshBasicMaterial({color:0xffd98c});
+  mesh(new THREE.CylinderGeometry(6,6,43,14),beacon,centreMarker,V(0,21.5,0));
+  mesh(new THREE.SphereGeometry(13,16,12),beacon,centreMarker,V(0,43,0));
+  const circle = mesh(new THREE.TorusGeometry(26,2.7,8,35),beacon,centreMarker,V(0,2,0));
+  circle.rotation.x=-Math.PI/2;
   const strata = [[1.05,[173,124,75]],[.95,[139,99,80]],[1.0,[102,84,72]]];
   let depth = -.17;
   for (const [height,color] of strata) {
@@ -163,17 +183,29 @@
     for (const side of [-1,1]) box([.83,height,1.1],material,geology,V(side*1.94,y,.12));
     depth -= height;
   }
-  for (let i=0; i<28; i++) {
-    const x = (random()-.5)*11;
-    const z = -1.15-random()*5.7;
-    const height = .22+random()*.85;
-    const trunk = V(x,height,z);
-    tube(V(x,-.08,z),trunk,.025+height*.025,stems,surface);
-    for (let n=0; n<3; n++) {
-      const crown = mesh(new THREE.IcosahedronGeometry(.11+height*.27,1),leaf,surface,
-        V(x+(n-1)*height*.24,height+.03,z+(n%2)*.08));
-      crown.scale.set(1.45,.68,1);
+  function clearMeshGroup(group, permanent) {
+    const geometries = new Set(), materials = new Set();
+    for (const child of [...group.children]) {
+      if (child === permanent) continue;
+      child.traverse(object => {
+        if (object.geometry) geometries.add(object.geometry);
+        if (object.material && object.material !== earth) materials.add(object.material);
+      });
+      group.remove(child);
     }
+    for (const geometry of geometries) geometry.dispose();
+    for (const material of materials) material.dispose();
+  }
+  function loadSite() {
+    clearMeshGroup(terrainSurface);
+    clearMeshGroup(regional,centreMarker);
+    const site = relief?.current();
+    const sample = (east,south) => site ? relief.elevation(site,east,south)-site.center/10-.15 : -.15;
+    randomState = 1471;
+    ground = terrainRenderer.closeGround(sample,earth,false);
+    cutGround = terrainRenderer.closeGround(sample,earth,true);
+    terrainSurface.add(ground,cutGround,terrainRenderer.vegetation(sample,random));
+    if (site) regional.add(terrainRenderer.rangeMesh(site));
   }
   const pails = new THREE.Group();
   surface.add(pails);
@@ -214,6 +246,10 @@
   let drag = null;
   const setPlay = next => {running=next; last=0; id("play").textContent=running?"Pause":"Play"; request();};
   function preset(value) {
+    if (id("view").value === "terrain") {
+      [angle,elevation,distance,target] = [.42,.67,3600,V(0,0,0)];
+      return;
+    }
     const choices = {
       orbit:[.57,.14,8.2,V(0,-.86,0)], front:[0,.02,7.8,V(0,-.88,0)],
       below:[.4,.07,4.4,V(0,-1.83,0)], head:[.55,.27,4.2,V(0,.44,0)]
@@ -226,7 +262,12 @@
   function configureView() {
     const view = id("view").value;
     const inspection = view === "inspect";
+    const land = view === "terrain";
     id("component").hidden = id("component-label").hidden = !inspection;
+    id("camera").disabled = land;
+    id("scene-note").textContent = land
+      ? "Measured surface elevations at true vertical scale. The marker identifies the published pump coordinate."
+      : "Drag or use arrow keys to orbit. Vegetation and ground materials are illustrative. Underground depth and layers are conceptual.";
     if (inspection) {
       target = components.get(id("component").value).origin.clone();
       distance = /main|rod|casing|apron/i.test(id("component").value) ? 5.3 : 2.25;
@@ -238,15 +279,19 @@
     const dt = last ? Math.min(.05,(now-last)/1000) : 0;
     last = now;
     const p = parameters();
-    if (running) phase = (phase + dt * p.speed / 60 * +id("rate").value) % 1;
     const view = id("view").value;
+    const land = view === "terrain";
+    if (running && !land) phase = (phase + dt * p.speed / 60 * +id("rate").value) % 1;
     const external = view === "external";
     const inspect = view === "inspect";
     const explode = view === "exploded";
     const maintenance = view === "maintenance";
-    surface.visible = !inspect && !explode;
-    geology.visible = !external && !inspect && !explode;
-    exteriorGround.visible = external;
+    surface.visible = !land && !inspect && !explode;
+    solids.visible = !land;
+    regional.visible = land;
+    geology.visible = !land && !external && !inspect && !explode;
+    ground.visible = external;
+    cutGround.visible = !external;
     pails.visible = external;
     let i = 0;
     for (const [name, entry] of components) {
@@ -278,7 +323,7 @@
       piston.position.x += .18;
       foot.position.x -= .18;
     }
-    stream.visible = !inspect && !explode && p.flow > 0;
+    stream.visible = !land && !inspect && !explode && p.flow > 0;
     if (stream.visible) {
       const gain = Math.min(1,p.flow/.00017);
       for (let n=0; n<36; n++) {
@@ -292,13 +337,19 @@
       stream.instanceMatrix.needsUpdate = true;
     }
     const night = id("lighting").value === "night";
-    scene.background = new THREE.Color(night ? 0x273e55 : 0xc7e2ed);
-    scene.fog = new THREE.Fog(night ? 0x273e55 : 0xc7e2ed,8,21);
-    sunlight.intensity = night ? .8 : 2.5;
-    ambient.intensity = night ? 1.2 : 2.1;
+    scene.background.set(night ? 0x273e55 : 0xc7e2ed);
+    scene.fog.color.copy(scene.background);
+    scene.fog.near = land ? 4500 : 13;
+    scene.fog.far = land ? 8000 : 38;
+    sunlight.intensity = night ? .53 : 2.05;
+    ambient.intensity = night ? .67 : 1.16;
+    for (const metal of [steel, paint, brass]) metal.envMapIntensity = night ? .24 : .82;
+    renderer.shadowMap.enabled = !land;
     const dimensions = viewport.getBoundingClientRect();
     if (!dimensions.width || !dimensions.height) return;
     camera.aspect = dimensions.width/dimensions.height;
+    camera.far = land ? 11000 : 82;
+    camera.near = land ? 2 : .05;
     camera.updateProjectionMatrix();
     const fit = distance * Math.max(1, .92/camera.aspect);
     camera.position.copy(target).add(V(Math.sin(angle)*Math.cos(elevation)*fit,
@@ -310,7 +361,8 @@
       renderer.setSize(dimensions.width,dimensions.height,false);
     }
     renderer.render(scene,camera);
-    id("phase").textContent = rising ? "Delivery · foot valve open" : "Return · plunger valve open";
+    id("phase").textContent = land ? `${relief?.current()?.name || 'Kwale'} · measured elevation` :
+      rising ? "Delivery · foot valve open" : "Return · plunger valve open";
     id("scrub").value = Math.round(phase*1000);
     const labels = {head:p.head+" m",stroke:(p.stroke*1000).toFixed(0)+" mm",speed:p.speed+" cycles/min",
       seal:id("seal").value+"%",valve:id("valve").value+"%",friction:p.friction+" N",rate:id("rate").value+"×"};
@@ -319,14 +371,18 @@
     id("pressure").textContent = (p.pressure/1000).toFixed(1);
     id("force").textContent = p.force.toFixed(1);
     id("power").textContent = (1000*9.81*p.head*p.flow).toFixed(1);
-    if (running && inView && !document.hidden) request();
+    if (!land && running && inView && !document.hidden) request();
   }
   function request() {
     if (queued) return;
     queued = true;
     requestAnimationFrame(render);
   }
-  function zoom(factor) {distance=Math.max(1,Math.min(14,distance*factor)); request();}
+  function zoom(factor) {
+    const land = id("view").value === "terrain";
+    distance=Math.max(land ? 520 : 1,Math.min(land ? 5900 : 14,distance*factor));
+    request();
+  }
   canvas.addEventListener("pointerdown", event => {
     drag = [event.clientX,event.clientY];
     canvas.setPointerCapture(event.pointerId);
@@ -372,9 +428,11 @@
   };
   id("scrub").oninput = () => {phase=+id("scrub").value/1000; setPlay(false);};
   for (const name of ["view","camera","component"]) id(name).onchange=configureView;
+  id("terrain-site").addEventListener("change",()=>{loadSite(); request();});
   for (const name of [...Object.keys(defaults),"fault","lighting"]) id(name).oninput=request;
   new ResizeObserver(request).observe(viewport);
   new IntersectionObserver(entries => {inView=entries[0].isIntersecting; if (inView) request();}).observe(viewport);
   document.addEventListener("visibilitychange",()=>{last=0; if (!document.hidden) request();});
+  loadSite();
   setPlay(running);
 })();

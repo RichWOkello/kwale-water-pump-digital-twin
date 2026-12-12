@@ -8,6 +8,8 @@ An engineering study of historical handpump reporting in Kwale County, Kenya. It
 
 ![Three.js underground handpump cutaway](docs/screenshots/twin-cutaway.png)
 
+![Measured terrain and published pump coordinate at Mabovo Mrima](docs/screenshots/twin-terrain.png)
+
 ## Run the project
 
 On Windows, run `setup.cmd` once and then `launch.cmd`. Setup uses an installed Python 3.12 or `uv`. The application default is `http://localhost:8501`.
@@ -36,7 +38,7 @@ Persistence had the lowest 2014 selection MAE at 1,920.27. On 7,128 2015 holdout
 ## Engineering workspaces
 
 - The 13-workspace dashboard connects data quality, map and pump monitoring, forecast replay, review flags and downloadable engineering reports.
-- The Three.js twin provides exterior, transparent, underground, exploded, component and maintenance modes. It uses an illustrative setting and shortened subsurface geometry, with live simulation controls for cadence, stroke, lift and losses.
+- The Three.js twin provides exterior, transparent, underground, exploded, component, maintenance and measured terrain modes. Four published Kwale pump locations have downloadable east–west and north–south elevation profiles. Textured exterior materials, vegetation and the shortened subsurface assembly illustrate the installation. [Terrain data and graphics methodology](docs/TERRAIN.md)
 - The SI model calculates mechanism kinematics, dynamic head, delivered flow, force and power. A separate lab demonstrates PID tuning, saturation, anti-windup and load rejection for a hypothetical motorized actuator.
 - The Fusion design includes a fixed structure, moving plunger and rod, a revolute and a sliding joint, and a linearized motion link. The native F3D, STEP and GLB assets are in `fusion/`. The dimensions and bill of materials describe conceptual geometry. [Mechanical specification](docs/MECHANICAL.md) · [RWSN Afridev reference](https://rural-water-supply.net/en/resources/318)
 - The signal lab accepts verified accelerometer and groundwater CSV uploads. The BGS accession service returned a maintenance page or HTTP 500 during acquisition, so the project contains no measured vibration or groundwater analysis. [BGS catalogue](https://doi.org/10.5285/2a7ed1a6-4749-457b-86a3-e876d849338d)
