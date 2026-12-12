@@ -1,0 +1,15 @@
+.venv/
+.uv-cache/
+.uv-python/
+__pycache__/
+.pytest_cache/
+.ipynb_checkpoints/
+.env
+.streamlit/secrets.toml
+data/raw/*.part
+data/raw/bgs/
+outputs/*.part
+outputs/presentation-preview/
+outputs/observations.csv
+outputs/predictions.csv
+outputs/validation.csv

@@ -1,0 +1,3 @@
+# Preserve the source bytes used to calculate recorded checksums.
+data/raw/*.csv -text
+data/preview/*.csv -text
