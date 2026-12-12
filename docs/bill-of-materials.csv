@@ -1,0 +1,15 @@
+Assembly,Element,Quantity,Geometry or material intent
+---,---,---:,---
+Fixed,Foundation,1,"Ø1,000 mm × 150 mm conceptual concrete apron"
+Fixed,Stand and housing,2,"Ø220 and 265 mm, galvanized steel intent"
+Fixed,Water outlet,1,"Ø64 mm OD, Ø48 mm ID, 175 mm length"
+Handle,Lever and grip envelope,1,830 mm displayed span
+Fixed,Pivot pin and bushes,3,Ø28 mm pin and two Ø49 mm bushes
+Moving,Clevis envelope,1,Ø40 mm with rod passage
+Moving,Pump rod,1,"Ø16 mm × 3,404 mm display length"
+Fixed,Rising main,1,"Ø63 mm OD, Ø52 mm assumed ID and 2,000 mm length"
+Fixed,Borehole casing,1,"Ø150 mm OD × 2,550 mm"
+Fixed,Cylinder liner,1,Ø50 mm bore × 700 mm display length
+Moving,"Plunger, seals and plunger valve",4,"Brass concept, two elastomer rings and valve"
+Fixed,Foot valve,1,Ø48 mm conceptual envelope
+Fixed,Reservoir,1,Display volume under casing

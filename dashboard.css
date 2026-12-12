@@ -1,0 +1,16 @@
+.stApp {
+  background: radial-gradient(ellipse at 83% 0%, #dceff5 0, transparent 44%),
+              radial-gradient(ellipse at 25% 89%, #e8f5f1 0, transparent 48%), #f7fbfd;
+}
+.stApp h1, .stApp h2, .stApp h3 { letter-spacing: -.035em; }
+.st-key-project_assistant { position: fixed; z-index: 95; bottom: 1.25rem; right: 1.5rem;
+                            width: max-content !important; }
+.st-key-project_assistant button { border-radius: 100px; border: 1px solid #b6d5e0;
+  background: #f7fdff; box-shadow: 0 8px 22px #16435820; }
+@media (max-width: 640px) {
+  .st-key-project_assistant { right: .65rem; bottom: .7rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .stApp h1 { animation: reveal-title .2s ease-out; }
+  @keyframes reveal-title { from { opacity: .55; transform: translateY(3px); } }
+}

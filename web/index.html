@@ -1,0 +1,78 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kwale Water Twin | Handpump Simulator</title>
+<style>
+:root{font:15px system-ui,sans-serif;color:#132f45;background:#f3f9fb;--teal:#096e8d;--border:#cbdfe8}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 83% 0,#dceff5,transparent 60%),#f7fbfd}
+[hidden]{display:none!important}
+main{max-width:1450px;margin:auto;padding:clamp(12px,2.4vw,32px)}
+header{display:flex;justify-content:space-between;gap:16px;align-items:end;margin-bottom:20px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(22px,4vw,40px);letter-spacing:-.05em}h2{font-size:17px}p{line-height:1.55}
+small,.note{color:#466579}.panel{background:#ffffffd9;border:1px solid var(--border);border-radius:20px;padding:14px;box-shadow:0 9px 24px #17465b0d;min-width:0}
+.tag{background:#e0eff3;border:1px solid var(--border);border-radius:30px;padding:7px 13px;color:#21536a;font-weight:650;white-space:nowrap}
+.grid{display:grid;grid-template-columns:minmax(0,2.5fr) minmax(245px,1fr);gap:14px}
+#viewport{position:relative;min-height:460px;height:clamp(460px,61vh,700px);background:#e0eef4;border-radius:13px;overflow:hidden}
+#scene{display:block;width:100%;height:100%;touch-action:none;cursor:grab}#scene[data-dragging]{cursor:grabbing}
+#viewport:fullscreen{border-radius:0;height:100%;width:100%}.hud{position:absolute;top:10px;left:10px;background:#f7fbf4ed;border:1px solid #bdd5d9;padding:6px 10px;border-radius:8px;pointer-events:none}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.note{font-size:13px;margin-top:9px}
+label{display:block;font-size:13px;font-weight:650;margin-top:10px}label output{float:right;color:var(--teal)}
+input[type=range],select{width:100%;accent-color:var(--teal)}select,button{font:inherit;color:inherit;padding:7px 9px;background:#fbfdfe;border:1px solid var(--border);border-radius:9px}
+button{cursor:pointer}button:hover{background:#e5f3f5}button:focus-visible,canvas:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px}.metric strong{display:block;font-size:clamp(19px,3vw,27px);color:#0e6380}
+#field{margin-top:18px}#field-plot{width:100%;height:280px}#field-plot:focus-visible{outline:2px solid var(--teal)}a{color:#096e8d}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(2,1fr)}header{align-items:start;flex-direction:column}#viewport{min-height:360px;height:52vh}}
+</style>
+</head>
+<body><main>
+<header>
+<div><small>Kwale County · Kenya</small><h1>Handpump digital twin</h1><p>Conceptual Afridev-style assembly at an illustrative water collection site</p></div>
+<span class="tag">Engineering simulation</span>
+</header>
+<div class="grid">
+<section class="panel" aria-label="Three-dimensional assembly">
+<div id="viewport"><canvas id="scene" tabindex="0" aria-label="Orbit the handpump with arrow keys or by dragging. Use plus or minus to zoom."></canvas><span class="hud" id="phase">Delivery stroke</span></div>
+<div class="controls"><button id="play" type="button">Pause</button><button id="reset" type="button">Reset</button>
+<button id="zoomIn" type="button">Zoom +</button><button id="zoomOut" type="button">Zoom −</button><button id="fullscreen" type="button">Fullscreen</button></div>
+<p class="note" id="scene-note">Drag or use arrow keys to orbit. Depth is compressed. The surroundings depict an illustrative site.</p>
+</section>
+<section class="panel" aria-label="Operating settings">
+<h2>Operating settings</h2>
+<label for="view">Assembly view</label><select id="view"><option value="cutaway">Underground cutaway</option><option value="external">External operation</option><option value="transparent">Transparent assembly</option><option value="exploded">Exploded assembly</option><option value="inspect">Component inspection</option><option value="maintenance">Maintenance simulation</option></select>
+<label for="component" id="component-label" hidden>Inspect component</label><select id="component" hidden></select>
+<label for="camera">Camera preset</label><select id="camera"><option value="orbit">Three-quarter</option><option value="front">Elevation</option><option value="below">Downhole</option><option value="head">Pump head</option></select>
+<label for="lighting">Lighting</label><select id="lighting"><option value="day">Day</option><option value="night">Night</option></select>
+<label for="fault">Hypothetical condition</label><select id="fault"><option value="normal">Reference</option><option value="seal">Piston seal degradation</option><option value="valve">Foot valve leakage</option><option value="friction">Increased mechanical friction</option><option value="groundwater">Lower groundwater</option><option value="efficiency">Reduced pumping efficiency</option><option value="restriction">Restricted flow</option><option value="rod">Connecting rod wear</option><option value="force">Increased operating force</option></select>
+<label for="head">Static lift <output id="headV"></output></label><input id="head" type="range" min="0" max="45" value="15">
+<label for="stroke">Piston stroke <output id="strokeV"></output></label><input id="stroke" type="range" min="50" max="225" value="180">
+<label for="speed">Pumping frequency <output id="speedV"></output></label><input id="speed" type="range" min="5" max="55" value="30">
+<label for="seal">Seal factor <output id="sealV"></output></label><input id="seal" type="range" min="0" max="100" value="100">
+<label for="valve">Valve factor <output id="valveV"></output></label><input id="valve" type="range" min="0" max="100" value="100">
+<label for="friction">Mechanical friction <output id="frictionV"></output></label><input id="friction" type="range" min="0" max="180" value="35">
+<label for="rate">Playback speed <output id="rateV"></output></label><input id="rate" type="range" min=".25" max="3" value="1" step=".25">
+<label for="scrub">Cycle position</label><input id="scrub" type="range" min="0" max="1000" value="0">
+</section>
+</div>
+<div class="metrics" aria-label="Calculated values">
+<div class="panel metric"><small>Average discharge</small><strong id="flow">—</strong><small>L/min</small></div>
+<div class="panel metric"><small>Dynamic pressure</small><strong id="pressure">—</strong><small>kPa</small></div>
+<div class="panel metric"><small>Estimated handle force</small><strong id="force">—</strong><small>N</small></div>
+<div class="panel metric"><small>Useful hydraulic power</small><strong id="power">—</strong><small>W</small></div>
+</div>
+<p class="note">Water animation indicates the delivery path. The Afridev reference bore is 50 mm and the maximum stroke is 225 mm. <a href="https://rural-water-supply.net/en/resources/318" target="_blank" rel="noopener">RWSN Afridev specification</a></p>
+<section class="panel" id="field" hidden>
+<h2>Historical field monitoring</h2><p class="note" id="field-status"></p>
+<label for="field-view">Chart</label><select id="field-view"><option value="map">Publisher WGS84 pump locations</option><option value="trend">Median reported volume</option><option value="availability">Reporting pumps</option></select>
+<label for="field-pump" id="field-pump-label">Pump location</label><select id="field-pump"></select>
+<svg id="field-plot" viewBox="0 0 840 280" role="img" tabindex="0" aria-label="Publisher coordinates or weekly field summaries"></svg>
+<p class="note" id="field-caption"></p>
+<p class="note">Coordinates and figures from <a href="https://github.com/openwashdata/waterpumpkwale" target="_blank" rel="noopener">openwashdata’s Kwale handpump dataset</a>, adapted under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>.</p>
+</section>
+</main>
+<script src="three.min.js"></script>
+<script src="twin-scene.js"></script>
+<script src="field-view.js"></script>
+</body>
+</html>

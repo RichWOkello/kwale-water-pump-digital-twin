@@ -1,0 +1,28 @@
+name: Verify Kwale project
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: python -m pip install -r requirements-dev.txt
+      - run: python -m playwright install --with-deps chromium
+      - run: python download_data.py --validate-local
+      - run: python run_analysis.py --require-full
+      - run: python -m pip check
+      - name: Run unit, dashboard and browser tests
+        run: |
+          python -m streamlit run app.py --server.address=127.0.0.1 --server.headless=true --server.port=8501 > streamlit.log 2>&1 &
+          for i in {1..60}; do
+            if curl --silent --fail http://127.0.0.1:8501/_stcore/health; then break; fi
+            sleep 1
+          done
+          curl --fail http://127.0.0.1:8501/_stcore/health
+          KWALE_DASHBOARD_TEST_URL=http://127.0.0.1:8501 python -m pytest -q
+      - run: python -m nbconvert --to notebook --execute --output-dir outputs analysis.ipynb
