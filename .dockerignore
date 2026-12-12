@@ -1,0 +1,12 @@
+.venv
+.uv-cache
+.uv-python
+.git
+.pytest_cache
+**/__pycache__
+data/raw/bgs
+data/raw/*.part
+outputs
+fusion
+.env
+.streamlit/secrets.toml

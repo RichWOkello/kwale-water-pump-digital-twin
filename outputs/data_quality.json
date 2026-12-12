@@ -1,0 +1,95 @@
+{
+  "mode": "FULL \u2014 2014\u20132015 official weekly-volume cohort",
+  "source": {
+    "location.csv": {
+      "rows": 299,
+      "columns": 6,
+      "duplicate_ids": 0,
+      "invalid_coordinate_rows": 0,
+      "duplicate_coordinate_rows": 2
+    },
+    "weeklyvol2014.csv": {
+      "rows": 324,
+      "columns": 53,
+      "duplicate_ids": 0,
+      "missing_cells": 4268,
+      "invalid_cells": 0,
+      "reported_zeros": 1076,
+      "observed_cells": 12580
+    },
+    "weeklyvol2015.csv": {
+      "rows": 297,
+      "columns": 53,
+      "duplicate_ids": 0,
+      "missing_cells": 7634,
+      "invalid_cells": 0,
+      "reported_zeros": 0,
+      "observed_cells": 7810
+    }
+  },
+  "provenance": {
+    "location.csv": {
+      "source_url": "https://raw.githubusercontent.com/openwashdata/waterpumpkwale/main/inst/extdata/location.csv",
+      "licence": "CC BY 4.0",
+      "sha256": "846082c3bd7c117508535ea853cf325776bf896f9b0746bb58b68cc076d32f08",
+      "acquisition": "download",
+      "verified_on": "2026-12-12",
+      "downloaded_on": "2026-12-12",
+      "rows": 299,
+      "columns": 6,
+      "duplicate_ids": 0,
+      "invalid_coordinate_rows": 0,
+      "duplicate_coordinate_rows": 2
+    },
+    "weeklyvol2014.csv": {
+      "source_url": "https://raw.githubusercontent.com/openwashdata/waterpumpkwale/main/inst/extdata/weeklyvol2014.csv",
+      "licence": "CC BY 4.0",
+      "sha256": "c3ea2fc03759f46f4d64b815c2ed894f255ceab4cd48c63a3c638ea17dd9c384",
+      "acquisition": "download",
+      "verified_on": "2026-12-12",
+      "downloaded_on": "2026-12-12",
+      "rows": 324,
+      "columns": 53,
+      "duplicate_ids": 0,
+      "missing_cells": 4268,
+      "invalid_cells": 0,
+      "reported_zeros": 1076,
+      "observed_cells": 12580
+    },
+    "weeklyvol2015.csv": {
+      "source_url": "https://raw.githubusercontent.com/openwashdata/waterpumpkwale/main/inst/extdata/weeklyvol2015.csv",
+      "licence": "CC BY 4.0",
+      "sha256": "84393453406386ef55530e1a6e40db95da33c29932f4924b159126a4971c300f",
+      "acquisition": "download",
+      "verified_on": "2026-12-12",
+      "downloaded_on": "2026-12-12",
+      "rows": 297,
+      "columns": 53,
+      "duplicate_ids": 0,
+      "missing_cells": 7634,
+      "invalid_cells": 0,
+      "reported_zeros": 0,
+      "observed_cells": 7810
+    }
+  },
+  "weekly_volume_unit": "unconfirmed source units",
+  "time_basis": "source year and numbered week columns; ISO dates unverified",
+  "pump_ids": 326,
+  "valid_location_rows": 299,
+  "unlocated_volume_ids": 28,
+  "observed": 20390,
+  "missing_grid_slots": 13514,
+  "absent_pump_year_slots": 1612,
+  "rolling_review_flags": 2076,
+  "isolation_review_flags": 317,
+  "years": {
+    "2014": {
+      "observed": 12580,
+      "missing": 4268
+    },
+    "2015": {
+      "observed": 7810,
+      "missing": 7634
+    }
+  }
+}

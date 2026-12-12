@@ -1,0 +1,2424 @@
+{
+  "mode": "FULL \u2014 2014\u20132015 official weekly-volume cohort",
+  "pumps": [
+    {
+      "pumpid": "A/01/09",
+      "description": "Mwisho wa Shamba",
+      "lat_wgs84": -4.4873991234,
+      "long_wgs84": 39.4492190263
+    },
+    {
+      "pumpid": "A/01/11",
+      "description": "Gazi Mezea",
+      "lat_wgs84": -4.424749996,
+      "long_wgs84": 39.5067699985
+    },
+    {
+      "pumpid": "A/01/12",
+      "description": "Gazi Primary School",
+      "lat_wgs84": -4.4267099959,
+      "long_wgs84": 39.5072299985
+    },
+    {
+      "pumpid": "A/01/14",
+      "description": "Mwaroni Primary",
+      "lat_wgs84": -4.268696466,
+      "long_wgs84": 39.5765161526
+    },
+    {
+      "pumpid": "A/01/15",
+      "description": "Mwachitsozi",
+      "lat_wgs84": -4.5332914984,
+      "long_wgs84": 39.2908163738
+    },
+    {
+      "pumpid": "A/02/09",
+      "description": "Vinazini",
+      "lat_wgs84": -4.4248971224,
+      "long_wgs84": 39.5052156088
+    },
+    {
+      "pumpid": "A/02/11",
+      "description": "Gazi La Mnyonge [Gazi Kangundo]",
+      "lat_wgs84": -4.424939996,
+      "long_wgs84": 39.5051999985
+    },
+    {
+      "pumpid": "A/02/12",
+      "description": "Galu Mwembeni",
+      "lat_wgs84": -4.3537976819,
+      "long_wgs84": 39.5366113881
+    },
+    {
+      "pumpid": "A/02/13",
+      "description": "Mwabungo Tangulia",
+      "lat_wgs84": -4.3402928615,
+      "long_wgs84": 39.5472179858
+    },
+    {
+      "pumpid": "A/02/14",
+      "description": "Mvumoni (Gombato Dispensary)",
+      "lat_wgs84": -4.2717964966,
+      "long_wgs84": 39.580312157
+    },
+    {
+      "pumpid": "A/02/15",
+      "description": "Mabokoni",
+      "lat_wgs84": -4.5636914647,
+      "long_wgs84": 39.2824175552
+    },
+    {
+      "pumpid": "A/02/26",
+      "description": "Waa - Mwagonga Mwashipi",
+      "lat_wgs84": -4.1733971268,
+      "long_wgs84": 39.5954119385
+    },
+    {
+      "pumpid": "A/03/09",
+      "description": "Gaphunzeni",
+      "lat_wgs84": -4.4878917146,
+      "long_wgs84": 39.4572146623
+    },
+    {
+      "pumpid": "A/03/12",
+      "description": "Kinondo-Kaja la Simba",
+      "lat_wgs84": -4.3632972383,
+      "long_wgs84": 39.5354104741
+    },
+    {
+      "pumpid": "A/03/13",
+      "description": "Tangulia",
+      "lat_wgs84": -4.3345911835,
+      "long_wgs84": 39.550611382
+    },
+    {
+      "pumpid": "A/03/16",
+      "description": "Mwangwei/Ganda 3",
+      "lat_wgs84": -4.5144924712,
+      "long_wgs84": 39.267713966
+    },
+    {
+      "pumpid": "A/03/26",
+      "description": "Waa / Mwashipi",
+      "lat_wgs84": -4.1773949938,
+      "long_wgs84": 39.5962168422
+    },
+    {
+      "pumpid": "A/04/09",
+      "description": "Chinango ya Hamis Kassim",
+      "lat_wgs84": -4.4865963111,
+      "long_wgs84": 39.4600171748
+    },
+    {
+      "pumpid": "A/04/11",
+      "description": "Makongeni School",
+      "lat_wgs84": -4.3988988896,
+      "long_wgs84": 39.5167163431
+    },
+    {
+      "pumpid": "A/04/12",
+      "description": "Galu Chungoni",
+      "lat_wgs84": -4.3575952958,
+      "long_wgs84": 39.5392186088
+    },
+    {
+      "pumpid": "A/04/14",
+      "description": "Mwakamba",
+      "lat_wgs84": -4.265894795,
+      "long_wgs84": 39.5849123837
+    },
+    {
+      "pumpid": "A/04/15",
+      "description": "Majoreni/Aleni",
+      "lat_wgs84": -4.5714951386,
+      "long_wgs84": 39.2681136137
+    },
+    {
+      "pumpid": "A/04/16",
+      "description": "Mwangwei/Mtumba",
+      "lat_wgs84": -4.5183903085,
+      "long_wgs84": 39.2711138469
+    },
+    {
+      "pumpid": "A/04/26",
+      "description": "Denyenye Maiga",
+      "lat_wgs84": -4.1449954827,
+      "long_wgs84": 39.6140135669
+    },
+    {
+      "pumpid": "A/04/27",
+      "description": "Mkwakwani Shukrani",
+      "lat_wgs84": -4.293190458,
+      "long_wgs84": 39.5691180844
+    },
+    {
+      "pumpid": "A/05/09",
+      "description": "Chinango kwa Msunzu",
+      "lat_wgs84": -4.4887934654,
+      "long_wgs84": 39.4618123171
+    },
+    {
+      "pumpid": "A/05/10",
+      "description": "Chikunguni",
+      "lat_wgs84": -4.5019921199,
+      "long_wgs84": 39.4475152798
+    },
+    {
+      "pumpid": "A/05/11",
+      "description": "Makongeni Kambini",
+      "lat_wgs84": -4.399559996,
+      "long_wgs84": 39.5165699985
+    },
+    {
+      "pumpid": "A/05/12",
+      "description": "Galu Multipurpose Group (GMG)",
+      "lat_wgs84": -4.3536099961,
+      "long_wgs84": 39.5381899985
+    },
+    {
+      "pumpid": "A/05/13",
+      "description": "Kona Ya Musa (Muuyu Gutu)",
+      "lat_wgs84": -4.3034930583,
+      "long_wgs84": 39.5585101284
+    },
+    {
+      "pumpid": "A/05/14",
+      "description": "Herman Primary School",
+      "lat_wgs84": -4.2659939199,
+      "long_wgs84": 39.5854170784
+    },
+    {
+      "pumpid": "A/05/26",
+      "description": "Denyenye / Masikizano",
+      "lat_wgs84": -4.1520925168,
+      "long_wgs84": 39.6079104568
+    },
+    {
+      "pumpid": "A/06/09",
+      "description": "Chidze kwa Mzee Suleiman Shee",
+      "lat_wgs84": -4.492990702,
+      "long_wgs84": 39.462310723
+    },
+    {
+      "pumpid": "A/06/10",
+      "description": "Ndzovuni",
+      "lat_wgs84": -4.5036982503,
+      "long_wgs84": 39.4534115459
+    },
+    {
+      "pumpid": "A/06/12",
+      "description": "Mvureni-Maweni",
+      "lat_wgs84": -4.356059996,
+      "long_wgs84": 39.5567199985
+    },
+    {
+      "pumpid": "A/06/13",
+      "description": "Kona Ya Chief/Mwagutu",
+      "lat_wgs84": -4.2998992957,
+      "long_wgs84": 39.561715607
+    },
+    {
+      "pumpid": "A/06/14",
+      "description": "Mwakamba Msikitini",
+      "lat_wgs84": -4.262192786,
+      "long_wgs84": 39.5876128922
+    },
+    {
+      "pumpid": "A/06/16",
+      "description": "Kiwegu / Redeemed Nursery",
+      "lat_wgs84": -4.6142978406,
+      "long_wgs84": 39.204217418
+    },
+    {
+      "pumpid": "A/06/26",
+      "description": "Denyenye / Mzibani",
+      "lat_wgs84": -4.1338940298,
+      "long_wgs84": 39.6161132422
+    },
+    {
+      "pumpid": "A/07/09",
+      "description": "Kingwede Sokoni",
+      "lat_wgs84": -4.4913924428,
+      "long_wgs84": 39.4576134537
+    },
+    {
+      "pumpid": "A/07/11",
+      "description": "Makongeni Msikitini",
+      "lat_wgs84": -4.400179996,
+      "long_wgs84": 39.5170699985
+    },
+    {
+      "pumpid": "A/07/12",
+      "description": "Madago Primary School",
+      "lat_wgs84": -4.3553983269,
+      "long_wgs84": 39.5499145046
+    },
+    {
+      "pumpid": "A/07/13",
+      "description": "Bambini/Silazima Borehole",
+      "lat_wgs84": -4.3007917014,
+      "long_wgs84": 39.566014749
+    },
+    {
+      "pumpid": "A/07/14",
+      "description": "Mwakamba",
+      "lat_wgs84": -4.2612976549,
+      "long_wgs84": 39.5870174865
+    },
+    {
+      "pumpid": "A/07/26",
+      "description": "Ng'ombeni / Moshini 2",
+      "lat_wgs84": -4.1305965666,
+      "long_wgs84": 39.6220118943
+    },
+    {
+      "pumpid": "A/08/09",
+      "description": "Mlimani",
+      "lat_wgs84": -4.4978946975,
+      "long_wgs84": 39.4610157931
+    },
+    {
+      "pumpid": "A/08/12",
+      "description": "Madago Nursery School",
+      "lat_wgs84": -4.3548909989,
+      "long_wgs84": 39.550914487
+    },
+    {
+      "pumpid": "A/08/13",
+      "description": "Magutu/ Nashukuru Borehole",
+      "lat_wgs84": -4.2984951866,
+      "long_wgs84": 39.5643188977
+    },
+    {
+      "pumpid": "A/08/14",
+      "description": "Mwaroni Nimutoto",
+      "lat_wgs84": -4.2712960651,
+      "long_wgs84": 39.5721116414
+    },
+    {
+      "pumpid": "A/08/16",
+      "description": "Vanga Kiungani",
+      "lat_wgs84": -4.659391543,
+      "long_wgs84": 39.2170154316
+    },
+    {
+      "pumpid": "A/08/26",
+      "description": "Ng'ombeni / Moshini",
+      "lat_wgs84": -4.1268926893,
+      "long_wgs84": 39.6270182432
+    },
+    {
+      "pumpid": "A/09/09",
+      "description": "Nyumba Sita",
+      "lat_wgs84": -4.4953920418,
+      "long_wgs84": 39.4559123013
+    },
+    {
+      "pumpid": "A/09/11",
+      "description": "Makongeni Bandani",
+      "lat_wgs84": -4.3993395772,
+      "long_wgs84": 39.5207205989
+    },
+    {
+      "pumpid": "A/09/12",
+      "description": "Silewe HP",
+      "lat_wgs84": -4.3557989878,
+      "long_wgs84": 39.5463189351
+    },
+    {
+      "pumpid": "A/09/13",
+      "description": "Magutu/ Pekee Yake",
+      "lat_wgs84": -4.3012959858,
+      "long_wgs84": 39.5691150795
+    },
+    {
+      "pumpid": "A/09/14",
+      "description": "Mwamambi B (Iddul - Ul Hajj Borehole)",
+      "lat_wgs84": -4.2750927535,
+      "long_wgs84": 39.5758180531
+    },
+    {
+      "pumpid": "A/10/10",
+      "description": "Mkaliatsi/Munje Kokoni",
+      "lat_wgs84": -4.5138938549,
+      "long_wgs84": 39.4530122227
+    },
+    {
+      "pumpid": "A/10/12",
+      "description": "Biga Madrassa",
+      "lat_wgs84": -4.3466979091,
+      "long_wgs84": 39.5469161884
+    },
+    {
+      "pumpid": "A/10/14",
+      "description": "Mwamambi B Msikitini",
+      "lat_wgs84": -4.2799919908,
+      "long_wgs84": 39.5689100806
+    },
+    {
+      "pumpid": "A/11/10",
+      "description": "Ndzovuni Msikitini",
+      "lat_wgs84": -4.507290876,
+      "long_wgs84": 39.4515117853
+    },
+    {
+      "pumpid": "A/11/11",
+      "description": "Kinondo Mganyi",
+      "lat_wgs84": -4.3813991096,
+      "long_wgs84": 39.5353151655
+    },
+    {
+      "pumpid": "A/11/12",
+      "description": "Mangoloko",
+      "lat_wgs84": -4.3467909807,
+      "long_wgs84": 39.543311424
+    },
+    {
+      "pumpid": "A/11/15",
+      "description": "Mangawani Msikitini",
+      "lat_wgs84": -4.5554975152,
+      "long_wgs84": 39.2519168672
+    },
+    {
+      "pumpid": "A/12/10",
+      "description": "Chirimatanda",
+      "lat_wgs84": -4.5089948782,
+      "long_wgs84": 39.4607162963
+    },
+    {
+      "pumpid": "A/12/12",
+      "description": "Mwabungo-Mwangololko",
+      "lat_wgs84": -4.3397912391,
+      "long_wgs84": 39.5403144346
+    },
+    {
+      "pumpid": "A/13/11",
+      "description": "Kinondo Pri. Sch.",
+      "lat_wgs84": -4.3729973028,
+      "long_wgs84": 39.5321188075
+    },
+    {
+      "pumpid": "A/13/12",
+      "description": "Mwangoloko 2",
+      "lat_wgs84": -4.3423950164,
+      "long_wgs84": 39.5425152211
+    },
+    {
+      "pumpid": "A/14/10",
+      "description": "Munje Madukani",
+      "lat_wgs84": -4.5091394981,
+      "long_wgs84": 39.4568406492
+    },
+    {
+      "pumpid": "A/14/11",
+      "description": "Kinondo Mtengureni",
+      "lat_wgs84": -4.373096031,
+      "long_wgs84": 39.5332183912
+    },
+    {
+      "pumpid": "A/14/12",
+      "description": "Mwabungo Corner",
+      "lat_wgs84": -4.348694593,
+      "long_wgs84": 39.5379145339
+    },
+    {
+      "pumpid": "A/15/10",
+      "description": "Munje Primary",
+      "lat_wgs84": -4.5102907976,
+      "long_wgs84": 39.4571114424
+    },
+    {
+      "pumpid": "A/16/10",
+      "description": "Jumapili",
+      "lat_wgs84": -4.5119927866,
+      "long_wgs84": 39.4551113538
+    },
+    {
+      "pumpid": "A/17/10",
+      "description": "Golasingo",
+      "lat_wgs84": -4.5130929852,
+      "long_wgs84": 39.4606107071
+    },
+    {
+      "pumpid": "A/18/10",
+      "description": "Munje Bujoni",
+      "lat_wgs84": -4.5150099958,
+      "long_wgs84": 39.4594199984
+    },
+    {
+      "pumpid": "B/02/09",
+      "description": "MwendoWabure",
+      "lat_wgs84": -4.4972927612,
+      "long_wgs84": 39.4243733639
+    },
+    {
+      "pumpid": "B/03/09",
+      "description": "Barabarani",
+      "lat_wgs84": -4.4991289201,
+      "long_wgs84": 39.4248521723
+    },
+    {
+      "pumpid": "B/08/09",
+      "description": "Barabarani (Jabwa)",
+      "lat_wgs84": -4.5209775349,
+      "long_wgs84": 39.4067460005
+    },
+    {
+      "pumpid": "B/10/09",
+      "description": "Ramisi Secondary School",
+      "lat_wgs84": -4.5233702186,
+      "long_wgs84": 39.3988236748
+    },
+    {
+      "pumpid": "B/100/22",
+      "description": "Chibwaga",
+      "lat_wgs84": -4.2510062518,
+      "long_wgs84": 39.5826484237
+    },
+    {
+      "pumpid": "B/101/22",
+      "description": "Chibwaga Chidze",
+      "lat_wgs84": -4.2532722536,
+      "long_wgs84": 39.5887324942
+    },
+    {
+      "pumpid": "B/103/22",
+      "description": "Tiwi Mkoyo (Bomani)",
+      "lat_wgs84": -4.2425409895,
+      "long_wgs84": 39.5798487291
+    },
+    {
+      "pumpid": "B/104/22",
+      "description": "Chirima",
+      "lat_wgs84": -4.2410950801,
+      "long_wgs84": 39.5898045612
+    },
+    {
+      "pumpid": "B/105/22",
+      "description": "Mkoyo",
+      "lat_wgs84": -4.2397416891,
+      "long_wgs84": 39.5851269522
+    },
+    {
+      "pumpid": "B/106/22",
+      "description": "Mkoyo",
+      "lat_wgs84": -4.238604003,
+      "long_wgs84": 39.5822786999
+    },
+    {
+      "pumpid": "B/107/22",
+      "description": "Kirudi",
+      "lat_wgs84": -4.2341981329,
+      "long_wgs84": 39.5826808885
+    },
+    {
+      "pumpid": "B/109/23",
+      "description": "Pongwe (Mzanyi 1)",
+      "lat_wgs84": -4.2170789211,
+      "long_wgs84": 39.5873715988
+    },
+    {
+      "pumpid": "B/11/09",
+      "description": "Barabarani",
+      "lat_wgs84": -4.5209775349,
+      "long_wgs84": 39.4067460005
+    },
+    {
+      "pumpid": "B/111/23",
+      "description": "Mabriva Tiwi",
+      "lat_wgs84": -4.2146753137,
+      "long_wgs84": 39.5837656067
+    },
+    {
+      "pumpid": "B/112/23",
+      "description": "Madrasatul Kauther",
+      "lat_wgs84": -4.2007975755,
+      "long_wgs84": 39.5965679323
+    },
+    {
+      "pumpid": "B/114/23",
+      "description": "Bowa (Mshindo Mosque)",
+      "lat_wgs84": -4.1958668901,
+      "long_wgs84": 39.597140846
+    },
+    {
+      "pumpid": "B/117/23",
+      "description": "Mkokoni (Busara)",
+      "lat_wgs84": -4.1782934286,
+      "long_wgs84": 39.6043085281
+    },
+    {
+      "pumpid": "B/118/23",
+      "description": "Waa - Kitivo Maendeleo Mvumoni Waa",
+      "lat_wgs84": -4.1737514088,
+      "long_wgs84": 39.6053051622
+    },
+    {
+      "pumpid": "B/12/10",
+      "description": "Barabarani Markazi",
+      "lat_wgs84": -4.5198085035,
+      "long_wgs84": 39.4103510898
+    },
+    {
+      "pumpid": "B/121/23",
+      "description": "Waa Ganzoni",
+      "lat_wgs84": -4.1666887378,
+      "long_wgs84": 39.6020471895
+    },
+    {
+      "pumpid": "B/122/23",
+      "description": "Mwagonga Waa (C9499)",
+      "lat_wgs84": -4.1701317984,
+      "long_wgs84": 39.5948869043
+    },
+    {
+      "pumpid": "B/125/26",
+      "description": "Mwandimu",
+      "lat_wgs84": -4.1502942963,
+      "long_wgs84": 39.616990852
+    },
+    {
+      "pumpid": "B/126/26",
+      "description": "Mwandimu",
+      "lat_wgs84": -4.1496045675,
+      "long_wgs84": 39.6198103452
+    },
+    {
+      "pumpid": "B/127/26",
+      "description": "Mwandimu 2",
+      "lat_wgs84": -4.146581987,
+      "long_wgs84": 39.6212315134
+    },
+    {
+      "pumpid": "B/129/26",
+      "description": "Denyenye Maweni",
+      "lat_wgs84": -4.1428262583,
+      "long_wgs84": 39.6231566363
+    },
+    {
+      "pumpid": "B/13/10",
+      "description": "Shirazi Primary School",
+      "lat_wgs84": -4.5281183497,
+      "long_wgs84": 39.4171526596
+    },
+    {
+      "pumpid": "B/132/26",
+      "description": "Ng'ombeni Vidziweni",
+      "lat_wgs84": -4.1327511249,
+      "long_wgs84": 39.6315005436
+    },
+    {
+      "pumpid": "B/133/26",
+      "description": "Ng'ombeni Similani",
+      "lat_wgs84": -4.1370430979,
+      "long_wgs84": 39.6264225727
+    },
+    {
+      "pumpid": "B/134/27",
+      "description": "Kadangani Waa",
+      "lat_wgs84": -4.1738183039,
+      "long_wgs84": 39.6123600167
+    },
+    {
+      "pumpid": "B/14/10",
+      "description": "Shirazi Kakira",
+      "lat_wgs84": -4.5279984739,
+      "long_wgs84": 39.4210738728
+    },
+    {
+      "pumpid": "B/15/10",
+      "description": "Shirazi Madukani",
+      "lat_wgs84": -4.5291104297,
+      "long_wgs84": 39.422381611
+    },
+    {
+      "pumpid": "B/16/10",
+      "description": "Shirazi Mkwajuni",
+      "lat_wgs84": -4.5311450552,
+      "long_wgs84": 39.423807078
+    },
+    {
+      "pumpid": "B/17/10",
+      "description": "Shirazi Pwani",
+      "lat_wgs84": -4.531360607,
+      "long_wgs84": 39.4264664739
+    },
+    {
+      "pumpid": "B/18/10",
+      "description": "Shirazi Taveta",
+      "lat_wgs84": -4.5297489382,
+      "long_wgs84": 39.4132863868
+    },
+    {
+      "pumpid": "B/21/10",
+      "description": "Bodo Centre",
+      "lat_wgs84": -4.546034366,
+      "long_wgs84": 39.4102486841
+    },
+    {
+      "pumpid": "B/24/10",
+      "description": "Bodo Kilimakea",
+      "lat_wgs84": -4.5436123442,
+      "long_wgs84": 39.4059383141
+    },
+    {
+      "pumpid": "B/28/11",
+      "description": "Kigombero Chirwa",
+      "lat_wgs84": -4.4834384392,
+      "long_wgs84": 39.346466989
+    },
+    {
+      "pumpid": "B/33/11",
+      "description": "Masimbani",
+      "lat_wgs84": -4.4296035049,
+      "long_wgs84": 39.3022584401
+    },
+    {
+      "pumpid": "B/34/11",
+      "description": "Masimbani (Mkomani)",
+      "lat_wgs84": -4.4245760478,
+      "long_wgs84": 39.2961453881
+    },
+    {
+      "pumpid": "B/38/12",
+      "description": "Chiruku",
+      "lat_wgs84": -4.4662015844,
+      "long_wgs84": 39.291204403
+    },
+    {
+      "pumpid": "B/39/12",
+      "description": "Masimbani",
+      "lat_wgs84": -4.4362538064,
+      "long_wgs84": 39.2997373789
+    },
+    {
+      "pumpid": "B/40/12",
+      "description": "Makambani",
+      "lat_wgs84": -4.4410620913,
+      "long_wgs84": 39.2883913238
+    },
+    {
+      "pumpid": "B/42/12",
+      "description": "Mwakoyo II (Makambani)",
+      "lat_wgs84": -4.4526150811,
+      "long_wgs84": 39.2872871356
+    },
+    {
+      "pumpid": "B/44/12",
+      "description": "Mwakoyo",
+      "lat_wgs84": -4.4468470346,
+      "long_wgs84": 39.2776133328
+    },
+    {
+      "pumpid": "B/45/12",
+      "description": "Makambani Centre",
+      "lat_wgs84": -4.4401586504,
+      "long_wgs84": 39.2852452642
+    },
+    {
+      "pumpid": "B/46/13",
+      "description": "Maji Rila Baraka 2",
+      "lat_wgs84": -4.412274035,
+      "long_wgs84": 39.2925713029
+    },
+    {
+      "pumpid": "B/47/13",
+      "description": "Maji Rila Kijikuuni",
+      "lat_wgs84": -4.4235935841,
+      "long_wgs84": 39.2869514439
+    },
+    {
+      "pumpid": "B/49/13",
+      "description": "Rila B (Upendo Borehole)",
+      "lat_wgs84": -4.4261115603,
+      "long_wgs84": 39.2790837796
+    },
+    {
+      "pumpid": "B/50/13",
+      "description": "Kwa Mbugua",
+      "lat_wgs84": -4.4267350286,
+      "long_wgs84": 39.2810669468
+    },
+    {
+      "pumpid": "B/51/13",
+      "description": "Rila Village (Mwananyamola)",
+      "lat_wgs84": -4.4278870304,
+      "long_wgs84": 39.2728472046
+    },
+    {
+      "pumpid": "B/52/13",
+      "description": "Kikunguma Borehole",
+      "lat_wgs84": -4.4211115427,
+      "long_wgs84": 39.2716008942
+    },
+    {
+      "pumpid": "B/56/14",
+      "description": "Mwananyamala Madrasatul Uda",
+      "lat_wgs84": -4.4363486269,
+      "long_wgs84": 39.2646750971
+    },
+    {
+      "pumpid": "B/58/14",
+      "description": "Mwananyamala Primary School",
+      "lat_wgs84": -4.4351820623,
+      "long_wgs84": 39.2634037857
+    },
+    {
+      "pumpid": "B/59/14",
+      "description": "Nguluku",
+      "lat_wgs84": -4.4175426466,
+      "long_wgs84": 39.2589269873
+    },
+    {
+      "pumpid": "B/60/14",
+      "description": "Ndumbani",
+      "lat_wgs84": -4.4129902344,
+      "long_wgs84": 39.2644234518
+    },
+    {
+      "pumpid": "B/63/14",
+      "description": "Mabovo Mrima",
+      "lat_wgs84": -4.4757710841,
+      "long_wgs84": 39.2724772321
+    },
+    {
+      "pumpid": "B/65/14",
+      "description": "Bumbuni B",
+      "lat_wgs84": -4.4876303247,
+      "long_wgs84": 39.2748973948
+    },
+    {
+      "pumpid": "B/70/15",
+      "description": "T. M",
+      "lat_wgs84": -4.4948122684,
+      "long_wgs84": 39.2529145049
+    },
+    {
+      "pumpid": "B/80/16",
+      "description": "Marenje A",
+      "lat_wgs84": -4.4990999956,
+      "long_wgs84": 39.2266124129
+    },
+    {
+      "pumpid": "B/81/16",
+      "description": "Marenje",
+      "lat_wgs84": -4.5072617722,
+      "long_wgs84": 39.221152237
+    },
+    {
+      "pumpid": "B/82/16",
+      "description": "Marenje",
+      "lat_wgs84": -4.5035749455,
+      "long_wgs84": 39.2365115047
+    },
+    {
+      "pumpid": "B/83/16",
+      "description": "Vitsangalaweni Mosque",
+      "lat_wgs84": -4.4853982367,
+      "long_wgs84": 39.2135107125
+    },
+    {
+      "pumpid": "B/85/16",
+      "description": "Mendza Mwenye Primary School",
+      "lat_wgs84": -4.4724127618,
+      "long_wgs84": 39.1934960002
+    },
+    {
+      "pumpid": "B/87/16",
+      "description": "Dodoma Mendza Mwenye",
+      "lat_wgs84": -4.4798433832,
+      "long_wgs84": 39.1806529427
+    },
+    {
+      "pumpid": "B/91/17",
+      "description": "Mwangulu Mosque",
+      "lat_wgs84": -4.411786899,
+      "long_wgs84": 39.1279720814
+    },
+    {
+      "pumpid": "B/96/22",
+      "description": "Mwachema",
+      "lat_wgs84": -4.2549197844,
+      "long_wgs84": 39.5753164508
+    },
+    {
+      "pumpid": "B/97/22",
+      "description": "Mwachema",
+      "lat_wgs84": -4.2527118303,
+      "long_wgs84": 39.5761798625
+    },
+    {
+      "pumpid": "B/98/12",
+      "description": "Mwachema (Chibwaga) Kokoni",
+      "lat_wgs84": -4.2562441448,
+      "long_wgs84": 39.5825622474
+    },
+    {
+      "pumpid": "B/99/22",
+      "description": "Mwachema Vikokoni",
+      "lat_wgs84": -4.2604085796,
+      "long_wgs84": 39.5784293245
+    },
+    {
+      "pumpid": "C/02/09",
+      "description": "Vingujini",
+      "lat_wgs84": -4.4620121255,
+      "long_wgs84": 39.481859742
+    },
+    {
+      "pumpid": "C/03/09",
+      "description": "Vingujini",
+      "lat_wgs84": -4.4675908965,
+      "long_wgs84": 39.4862169572
+    },
+    {
+      "pumpid": "C/03/12",
+      "description": "Magodi Primary School",
+      "lat_wgs84": -4.4173673874,
+      "long_wgs84": 39.3729978773
+    },
+    {
+      "pumpid": "C/04/09",
+      "description": "Vingujini",
+      "lat_wgs84": -4.4676707145,
+      "long_wgs84": 39.488623645
+    },
+    {
+      "pumpid": "C/04/12",
+      "description": "Magodi (Manyatta)",
+      "lat_wgs84": -4.4259620744,
+      "long_wgs84": 39.3721098618
+    },
+    {
+      "pumpid": "C/05/09",
+      "description": "Vingujini",
+      "lat_wgs84": -4.4673999959,
+      "long_wgs84": 39.4899699984
+    },
+    {
+      "pumpid": "C/06/09",
+      "description": "Msambweni Police station",
+      "lat_wgs84": -4.4581392659,
+      "long_wgs84": 39.483362475
+    },
+    {
+      "pumpid": "C/06/12",
+      "description": "Gazore",
+      "lat_wgs84": -4.4139999961,
+      "long_wgs84": 39.3613399985
+    },
+    {
+      "pumpid": "C/07/09",
+      "description": "Kisimachande",
+      "lat_wgs84": -4.4754302386,
+      "long_wgs84": 39.4784162437
+    },
+    {
+      "pumpid": "C/07/12",
+      "description": "Nndenje (Nnrenje)",
+      "lat_wgs84": -4.4210557692,
+      "long_wgs84": 39.3600026993
+    },
+    {
+      "pumpid": "C/08/09",
+      "description": "Mwagundu",
+      "lat_wgs84": -4.4868432566,
+      "long_wgs84": 39.4699956932
+    },
+    {
+      "pumpid": "C/08/12",
+      "description": "Kilulu-Makutano",
+      "lat_wgs84": -4.4079674108,
+      "long_wgs84": 39.3557512537
+    },
+    {
+      "pumpid": "C/10/12",
+      "description": "Maphombe-Safina",
+      "lat_wgs84": -4.407469159,
+      "long_wgs84": 39.3378420952
+    },
+    {
+      "pumpid": "C/109/21",
+      "description": "Amka village",
+      "lat_wgs84": -4.3844599961,
+      "long_wgs84": 39.4108399985
+    },
+    {
+      "pumpid": "C/111/21",
+      "description": "Kibwaga",
+      "lat_wgs84": -4.3919839419,
+      "long_wgs84": 39.421618352
+    },
+    {
+      "pumpid": "C/119/22",
+      "description": "Lukore (Mzee Konde)",
+      "lat_wgs84": -4.3513137845,
+      "long_wgs84": 39.3241992003
+    },
+    {
+      "pumpid": "C/12/10",
+      "description": "Mivumoni Secondaary School",
+      "lat_wgs84": -4.4214855611,
+      "long_wgs84": 39.4037258408
+    },
+    {
+      "pumpid": "C/12/12",
+      "description": "Maphombe Primary",
+      "lat_wgs84": -4.3960699961,
+      "long_wgs84": 39.3343799985
+    },
+    {
+      "pumpid": "C/120/22",
+      "description": "Lukore kwa Ex-Chief",
+      "lat_wgs84": -4.3489687144,
+      "long_wgs84": 39.3287945042
+    },
+    {
+      "pumpid": "C/122/22",
+      "description": "Mawia A",
+      "lat_wgs84": -4.3561212134,
+      "long_wgs84": 39.2932344261
+    },
+    {
+      "pumpid": "C/123/22",
+      "description": "Mawia kwa Steven",
+      "lat_wgs84": -4.3633878984,
+      "long_wgs84": 39.2874962361
+    },
+    {
+      "pumpid": "C/125/22",
+      "description": "Mangawani B",
+      "lat_wgs84": -4.362917388,
+      "long_wgs84": 39.3104239952
+    },
+    {
+      "pumpid": "C/13/10",
+      "description": "Mivumoni Primary School",
+      "lat_wgs84": -4.4195507097,
+      "long_wgs84": 39.4016878261
+    },
+    {
+      "pumpid": "C/13/12",
+      "description": "Maphombe Mosque -  Shukrani",
+      "lat_wgs84": -4.401935643,
+      "long_wgs84": 39.3311519609
+    },
+    {
+      "pumpid": "C/130/23",
+      "description": "Mnyalatsoni Primary School",
+      "lat_wgs84": -4.3731236992,
+      "long_wgs84": 39.2305666765
+    },
+    {
+      "pumpid": "C/136/23",
+      "description": "Mkongani Kwa Chief",
+      "lat_wgs84": -4.2904881436,
+      "long_wgs84": 39.2672644929
+    },
+    {
+      "pumpid": "C/137/26",
+      "description": "Mkongani",
+      "lat_wgs84": -4.2783386663,
+      "long_wgs84": 39.2665934207
+    },
+    {
+      "pumpid": "C/138/26",
+      "description": "Mkongani (Mafumoni)",
+      "lat_wgs84": -4.27677054,
+      "long_wgs84": 39.2752079301
+    },
+    {
+      "pumpid": "C/14/10",
+      "description": "Mivumoni-Michungwani B",
+      "lat_wgs84": -4.4072577816,
+      "long_wgs84": 39.3992387022
+    },
+    {
+      "pumpid": "C/145/27",
+      "description": "Manyatta",
+      "lat_wgs84": -4.4413519045,
+      "long_wgs84": 39.3865480463
+    },
+    {
+      "pumpid": "C/15/10",
+      "description": "Mivumoni",
+      "lat_wgs84": -4.399119996,
+      "long_wgs84": 39.3988299985
+    },
+    {
+      "pumpid": "C/16/12",
+      "description": "Maphombe",
+      "lat_wgs84": -4.4157399228,
+      "long_wgs84": 39.3330508318
+    },
+    {
+      "pumpid": "C/17/10",
+      "description": "Mivmoni kwa councillor",
+      "lat_wgs84": -4.4164080706,
+      "long_wgs84": 39.3912940283
+    },
+    {
+      "pumpid": "C/17/13",
+      "description": "Maphombe (Rovu)",
+      "lat_wgs84": -4.3987914062,
+      "long_wgs84": 39.3423446573
+    },
+    {
+      "pumpid": "C/18/10",
+      "description": "Mivumoni-Chidziweni",
+      "lat_wgs84": -4.4295051437,
+      "long_wgs84": 39.3956723306
+    },
+    {
+      "pumpid": "C/19/10",
+      "description": "Mivumoni-Makutano",
+      "lat_wgs84": -4.435219996,
+      "long_wgs84": 39.3946999985
+    },
+    {
+      "pumpid": "C/19/13",
+      "description": "Mangawani Primary",
+      "lat_wgs84": -4.4352140213,
+      "long_wgs84": 39.3947199515
+    },
+    {
+      "pumpid": "C/20/13",
+      "description": "Mangawani (Matuga)",
+      "lat_wgs84": -4.3900527563,
+      "long_wgs84": 39.2994124219
+    },
+    {
+      "pumpid": "C/21/13",
+      "description": "Mangawani Scheme",
+      "lat_wgs84": -4.3818636738,
+      "long_wgs84": 39.3040417312
+    },
+    {
+      "pumpid": "C/22/11",
+      "description": "Mutituni",
+      "lat_wgs84": -4.4550945002,
+      "long_wgs84": 39.3848516401
+    },
+    {
+      "pumpid": "C/23/11",
+      "description": "Manyatta (Kwa Chief)",
+      "lat_wgs84": -4.446931885,
+      "long_wgs84": 39.3898498854
+    },
+    {
+      "pumpid": "C/23/13",
+      "description": "Mangawani (Mwaleni)",
+      "lat_wgs84": -4.3753902075,
+      "long_wgs84": 39.2942062608
+    },
+    {
+      "pumpid": "C/24/13",
+      "description": "Mwaleni Kitulu",
+      "lat_wgs84": -4.3873978308,
+      "long_wgs84": 39.2872259897
+    },
+    {
+      "pumpid": "C/25/11",
+      "description": "Mnazi 1 (Kwa Ngangi)",
+      "lat_wgs84": -4.4459597774,
+      "long_wgs84": 39.3804393091
+    },
+    {
+      "pumpid": "C/26/11",
+      "description": "Mafisini Dispensary",
+      "lat_wgs84": -4.4446597126,
+      "long_wgs84": 39.3752919546
+    },
+    {
+      "pumpid": "C/27/11",
+      "description": "Mnazi 1 A",
+      "lat_wgs84": -4.4473946218,
+      "long_wgs84": 39.3696598979
+    },
+    {
+      "pumpid": "C/28/11",
+      "description": "Kiranga (Muongo Wa Nyayo)",
+      "lat_wgs84": -4.4439338469,
+      "long_wgs84": 39.3614739452
+    },
+    {
+      "pumpid": "C/29/14",
+      "description": "Kanana Kwa Mwite",
+      "lat_wgs84": -4.5350445954,
+      "long_wgs84": 39.3737245042
+    },
+    {
+      "pumpid": "C/31/14",
+      "description": "Mkuyuni Bati",
+      "lat_wgs84": -4.5942731152,
+      "long_wgs84": 39.3890000155
+    },
+    {
+      "pumpid": "C/32/11",
+      "description": "Eshu Primary School",
+      "lat_wgs84": -4.4141322127,
+      "long_wgs84": 39.3471466542
+    },
+    {
+      "pumpid": "C/33/11",
+      "description": "Eshu-Mwamudzi",
+      "lat_wgs84": -4.4089479572,
+      "long_wgs84": 39.3483339725
+    },
+    {
+      "pumpid": "C/36/14",
+      "description": "Anzuwani Mosque",
+      "lat_wgs84": -4.6258014107,
+      "long_wgs84": 39.3867542127
+    },
+    {
+      "pumpid": "C/40/14",
+      "description": "Majengo",
+      "lat_wgs84": -4.646818259,
+      "long_wgs84": 39.3834026797
+    },
+    {
+      "pumpid": "C/43/14",
+      "description": "Kidimu Primary",
+      "lat_wgs84": -4.548961684,
+      "long_wgs84": 39.366889466
+    },
+    {
+      "pumpid": "C/45/15",
+      "description": "Fikirini Centre",
+      "lat_wgs84": -4.6034216827,
+      "long_wgs84": 39.3491928118
+    },
+    {
+      "pumpid": "C/48/15",
+      "description": "Tswaka Dispensary",
+      "lat_wgs84": -4.6069225089,
+      "long_wgs84": 39.3495731691
+    },
+    {
+      "pumpid": "C/51/15",
+      "description": "Tswaka Lola Gako",
+      "lat_wgs84": -4.5920752914,
+      "long_wgs84": 39.3532982722
+    },
+    {
+      "pumpid": "C/56/16",
+      "description": "Perani Kidomaya Primary School",
+      "lat_wgs84": -4.5644758245,
+      "long_wgs84": 39.1779874011
+    },
+    {
+      "pumpid": "C/60/16",
+      "description": "Matoroni Church",
+      "lat_wgs84": -4.5583998241,
+      "long_wgs84": 39.1996038991
+    },
+    {
+      "pumpid": "C/61/16",
+      "description": "Matoroni (Mkuyuni)",
+      "lat_wgs84": -4.5585279129,
+      "long_wgs84": 39.1943662154
+    },
+    {
+      "pumpid": "D/01/09",
+      "description": "Sala center",
+      "lat_wgs84": -4.4231158632,
+      "long_wgs84": 39.4765888938
+    },
+    {
+      "pumpid": "D/04/09",
+      "description": "Bomani Mwebe Ngoma",
+      "lat_wgs84": -4.4664954323,
+      "long_wgs84": 39.4736873172
+    },
+    {
+      "pumpid": "D/05/09",
+      "description": "Bomani KAG Church",
+      "lat_wgs84": -4.4596348604,
+      "long_wgs84": 39.4788837296
+    },
+    {
+      "pumpid": "D/06/09",
+      "description": "Bomani Viembeni",
+      "lat_wgs84": -4.4611937138,
+      "long_wgs84": 39.474468099
+    },
+    {
+      "pumpid": "D/07/09",
+      "description": "Bomani-Kwa Soroh",
+      "lat_wgs84": -4.4642894834,
+      "long_wgs84": 39.4715406679
+    },
+    {
+      "pumpid": "D/09/09",
+      "description": "Marigiza Madrasa",
+      "lat_wgs84": -4.4609721192,
+      "long_wgs84": 39.4673472483
+    },
+    {
+      "pumpid": "D/10/09",
+      "description": "Nganja Madzunini",
+      "lat_wgs84": -4.4703887145,
+      "long_wgs84": 39.4685339954
+    },
+    {
+      "pumpid": "D/100/16",
+      "description": "Ukunda Scheme Kwa Boga",
+      "lat_wgs84": -4.3282099961,
+      "long_wgs84": 39.5362899985
+    },
+    {
+      "pumpid": "D/102/16",
+      "description": "Ukunda Scheme Kwa Majeni",
+      "lat_wgs84": -4.3173599286,
+      "long_wgs84": 39.535071728
+    },
+    {
+      "pumpid": "D/103/16",
+      "description": "Ukunda Scheme Kwa Madzugwe",
+      "lat_wgs84": -4.3110113642,
+      "long_wgs84": 39.5322195989
+    },
+    {
+      "pumpid": "D/104/16",
+      "description": "Ukunda Scheme Jambo",
+      "lat_wgs84": -4.303081027,
+      "long_wgs84": 39.5402974738
+    },
+    {
+      "pumpid": "D/105/16",
+      "description": "Ukunda Scheme Kwa Msaji",
+      "lat_wgs84": -4.3071790384,
+      "long_wgs84": 39.5403003622
+    },
+    {
+      "pumpid": "D/107/16",
+      "description": "Mvindeni Primary School",
+      "lat_wgs84": -4.3158496561,
+      "long_wgs84": 39.5470923037
+    },
+    {
+      "pumpid": "D/108/16",
+      "description": "Mvindeni Chibavani",
+      "lat_wgs84": -4.3166285267,
+      "long_wgs84": 39.5458672671
+    },
+    {
+      "pumpid": "D/11/09",
+      "description": "Milalani-Chivingoni (Jitegemee)",
+      "lat_wgs84": -4.4662506488,
+      "long_wgs84": 39.4603109414
+    },
+    {
+      "pumpid": "D/110/16",
+      "description": "Ukunda Scheme Dario Corazza Nursery School",
+      "lat_wgs84": -4.3251514598,
+      "long_wgs84": 39.5441340766
+    },
+    {
+      "pumpid": "D/113/17",
+      "description": "Shamu Primary School",
+      "lat_wgs84": -4.2978860246,
+      "long_wgs84": 39.543637085
+    },
+    {
+      "pumpid": "D/114/16",
+      "description": "Shamu - Mwakoyanje",
+      "lat_wgs84": -4.2979013881,
+      "long_wgs84": 39.5474489608
+    },
+    {
+      "pumpid": "D/115/16",
+      "description": "Shamu - Kidzangoni",
+      "lat_wgs84": -4.2922734619,
+      "long_wgs84": 39.5489498601
+    },
+    {
+      "pumpid": "D/117/17",
+      "description": "Shamu kwa Bundiko",
+      "lat_wgs84": -4.2922501039,
+      "long_wgs84": 39.5436691434
+    },
+    {
+      "pumpid": "D/118/17",
+      "description": "Shamu - Magombani",
+      "lat_wgs84": -4.2960428442,
+      "long_wgs84": 39.540427692
+    },
+    {
+      "pumpid": "D/119/17",
+      "description": "Mbuwani Muswa",
+      "lat_wgs84": -4.3028155072,
+      "long_wgs84": 39.5319615822
+    },
+    {
+      "pumpid": "D/121/17",
+      "description": "Mbuwani Kaherwa",
+      "lat_wgs84": -4.3037680903,
+      "long_wgs84": 39.528069235
+    },
+    {
+      "pumpid": "D/122/17",
+      "description": "Mbuwani Kwa Dubi",
+      "lat_wgs84": -4.2994446093,
+      "long_wgs84": 39.5270569661
+    },
+    {
+      "pumpid": "D/123/17",
+      "description": "Mbuwani Primary School",
+      "lat_wgs84": -4.2963650677,
+      "long_wgs84": 39.5324707675
+    },
+    {
+      "pumpid": "D/127/17",
+      "description": "Mbuwani Spaki",
+      "lat_wgs84": -4.2998039326,
+      "long_wgs84": 39.5175590316
+    },
+    {
+      "pumpid": "D/129/19",
+      "description": "Mabokoni Msikitini",
+      "lat_wgs84": -4.3105099962,
+      "long_wgs84": 39.5159899985
+    },
+    {
+      "pumpid": "D/13/10",
+      "description": "Milalani Primary School",
+      "lat_wgs84": -4.4728556735,
+      "long_wgs84": 39.4585393579
+    },
+    {
+      "pumpid": "D/130/19",
+      "description": "Mabokoni - Bamako",
+      "lat_wgs84": -4.3092155589,
+      "long_wgs84": 39.5126179737
+    },
+    {
+      "pumpid": "D/137/15",
+      "description": "Magutu - Gandzoni",
+      "lat_wgs84": -4.2954215506,
+      "long_wgs84": 39.5614419882
+    },
+    {
+      "pumpid": "D/141/19",
+      "description": "Kibundani Msikitini",
+      "lat_wgs84": -4.2361756202,
+      "long_wgs84": 39.5632101586
+    },
+    {
+      "pumpid": "D/144/20",
+      "description": "Bongwe - Mwamaku",
+      "lat_wgs84": -4.2900995163,
+      "long_wgs84": 39.5528502452
+    },
+    {
+      "pumpid": "D/145/20",
+      "description": "Bongwe - Mayabo",
+      "lat_wgs84": -4.2868616398,
+      "long_wgs84": 39.551847658
+    },
+    {
+      "pumpid": "D/147/20",
+      "description": "Mwamanga Primary School",
+      "lat_wgs84": -4.2802613415,
+      "long_wgs84": 39.5468957331
+    },
+    {
+      "pumpid": "D/148/20",
+      "description": "Mwamanga - Mwatowa",
+      "lat_wgs84": -4.2737385799,
+      "long_wgs84": 39.547341671
+    },
+    {
+      "pumpid": "D/149/20",
+      "description": "Mwamtenda Msikitini",
+      "lat_wgs84": -4.2614846761,
+      "long_wgs84": 39.5544517415
+    },
+    {
+      "pumpid": "D/150/20",
+      "description": "Mwamanga - Mwaroro",
+      "lat_wgs84": -4.2768485908,
+      "long_wgs84": 39.5500562623
+    },
+    {
+      "pumpid": "D/151/20",
+      "description": "Mwamanga Catholic Nursery School",
+      "lat_wgs84": -4.2744646395,
+      "long_wgs84": 39.5440440768
+    },
+    {
+      "pumpid": "D/158/21",
+      "description": "Ukuunda - Chilolapwa",
+      "lat_wgs84": -4.2880247283,
+      "long_wgs84": 39.5572102579
+    },
+    {
+      "pumpid": "D/16/10",
+      "description": "Milalani-Nimbodze kwa Mwabiti",
+      "lat_wgs84": -4.472439996,
+      "long_wgs84": 39.4535799984
+    },
+    {
+      "pumpid": "D/160/21",
+      "description": "Diani - Mwachidafu",
+      "lat_wgs84": -4.2743317329,
+      "long_wgs84": 39.5651842849
+    },
+    {
+      "pumpid": "D/162/22",
+      "description": "Tiwi - Mbokweni",
+      "lat_wgs84": -4.2505090615,
+      "long_wgs84": 39.5700778445
+    },
+    {
+      "pumpid": "D/166/22",
+      "description": "Tiwi - Konu Msikitini",
+      "lat_wgs84": -4.242785602,
+      "long_wgs84": 39.5671887159
+    },
+    {
+      "pumpid": "D/167/22",
+      "description": "Tiwi - Kanu Magadini",
+      "lat_wgs84": -4.2415490288,
+      "long_wgs84": 39.5633942618
+    },
+    {
+      "pumpid": "D/17/10",
+      "description": "Milalani Rangwi",
+      "lat_wgs84": -4.4773439098,
+      "long_wgs84": 39.4566312294
+    },
+    {
+      "pumpid": "D/171/22",
+      "description": "Tiwi - Simkumbe",
+      "lat_wgs84": -4.240783368,
+      "long_wgs84": 39.5712421159
+    },
+    {
+      "pumpid": "D/173/22",
+      "description": "Tiwi - Manunduni",
+      "lat_wgs84": -4.240783368,
+      "long_wgs84": 39.5712421159
+    },
+    {
+      "pumpid": "D/174/22",
+      "description": "Tiwi - Mshikeni",
+      "lat_wgs84": -4.2399042426,
+      "long_wgs84": 39.5734401019
+    },
+    {
+      "pumpid": "D/18/10",
+      "description": "Mabatani kwa Rutah (Msikiti mpya)",
+      "lat_wgs84": -4.4820823232,
+      "long_wgs84": 39.4450964539
+    },
+    {
+      "pumpid": "D/198/26",
+      "description": "Waa - Mnyendzeni",
+      "lat_wgs84": -4.1729959513,
+      "long_wgs84": 39.5875729496
+    },
+    {
+      "pumpid": "D/20/10",
+      "description": "Mabatani kwa Miki",
+      "lat_wgs84": -4.4811999959,
+      "long_wgs84": 39.4473599984
+    },
+    {
+      "pumpid": "D/200/26",
+      "description": "Waa - Magundo",
+      "lat_wgs84": -4.1710944559,
+      "long_wgs84": 39.589923139
+    },
+    {
+      "pumpid": "D/201/26",
+      "description": "Waa - Magundo Kwa Mwamundo",
+      "lat_wgs84": -4.1748742088,
+      "long_wgs84": 39.5920703397
+    },
+    {
+      "pumpid": "D/203/27",
+      "description": "Marigiza - Baa Kanda (Voroni)",
+      "lat_wgs84": -4.4557771117,
+      "long_wgs84": 39.4710214735
+    },
+    {
+      "pumpid": "D/25/10",
+      "description": "Mwachande Sokoni",
+      "lat_wgs84": -4.462343742,
+      "long_wgs84": 39.3791677806
+    },
+    {
+      "pumpid": "D/30/11",
+      "description": "Wasaa Chindunguni",
+      "lat_wgs84": -4.4768467384,
+      "long_wgs84": 39.3584884069
+    },
+    {
+      "pumpid": "D/31/11",
+      "description": "Kivuleni Matsotoko",
+      "lat_wgs84": -4.460882934,
+      "long_wgs84": 39.3514680097
+    },
+    {
+      "pumpid": "D/32/11",
+      "description": "Kivuleni Mosque (Centre)",
+      "lat_wgs84": -4.4611209175,
+      "long_wgs84": 39.3456272492
+    },
+    {
+      "pumpid": "D/36/12",
+      "description": "Sala center",
+      "lat_wgs84": -4.4110350231,
+      "long_wgs84": 39.4962473996
+    },
+    {
+      "pumpid": "D/37/12",
+      "description": "Fihoni Primary School",
+      "lat_wgs84": -4.402949996,
+      "long_wgs84": 39.4841799985
+    },
+    {
+      "pumpid": "D/38/12",
+      "description": "Madzi Kuko Centre",
+      "lat_wgs84": -4.391929996,
+      "long_wgs84": 39.4842799985
+    },
+    {
+      "pumpid": "D/40/12",
+      "description": "Magaoni Hehe",
+      "lat_wgs84": -4.3790841247,
+      "long_wgs84": 39.4807337207
+    },
+    {
+      "pumpid": "D/47/12",
+      "description": "Mwandimu-Mlungunipa",
+      "lat_wgs84": -4.365874834,
+      "long_wgs84": 39.4687568348
+    },
+    {
+      "pumpid": "D/48/13",
+      "description": "Chibarani - Mwaligulu",
+      "lat_wgs84": -4.3628426256,
+      "long_wgs84": 39.525857124
+    },
+    {
+      "pumpid": "D/49/13",
+      "description": "Chibarani - Gandini",
+      "lat_wgs84": -4.3670418212,
+      "long_wgs84": 39.5234717721
+    },
+    {
+      "pumpid": "D/50/13",
+      "description": "Chibarani - Mvumoni",
+      "lat_wgs84": -4.3626286864,
+      "long_wgs84": 39.5213057646
+    },
+    {
+      "pumpid": "D/51/13",
+      "description": "Chibarani - Ngumanayende",
+      "lat_wgs84": -4.3569196525,
+      "long_wgs84": 39.5223923129
+    },
+    {
+      "pumpid": "D/52/13",
+      "description": "Muhaka - Zengwa B",
+      "lat_wgs84": -4.3585688429,
+      "long_wgs84": 39.5184280585
+    },
+    {
+      "pumpid": "D/54/13",
+      "description": "Kilole - Gandini",
+      "lat_wgs84": -4.3626150527,
+      "long_wgs84": 39.5148439317
+    },
+    {
+      "pumpid": "D/62/13",
+      "description": "Zigira Chiyaye A",
+      "lat_wgs84": -4.3562979715,
+      "long_wgs84": 39.4918313574
+    },
+    {
+      "pumpid": "D/63/13",
+      "description": "Zigira Chiyaye B",
+      "lat_wgs84": -4.3628199961,
+      "long_wgs84": 39.4903999985
+    },
+    {
+      "pumpid": "D/67/13",
+      "description": "Zigira Bodo B",
+      "lat_wgs84": -4.3713413679,
+      "long_wgs84": 39.4791606173
+    },
+    {
+      "pumpid": "D/68/13",
+      "description": "Zigira Bodo C",
+      "lat_wgs84": -4.3722199961,
+      "long_wgs84": 39.4873599985
+    },
+    {
+      "pumpid": "D/71/14",
+      "description": "Kilole - Mwaweche A",
+      "lat_wgs84": -4.3464235879,
+      "long_wgs84": 39.4989986213
+    },
+    {
+      "pumpid": "D/73/14",
+      "description": "Kilole - Dungumale",
+      "lat_wgs84": -4.3443399606,
+      "long_wgs84": 39.5034312115
+    },
+    {
+      "pumpid": "D/75/14",
+      "description": "Magomani Mbavu",
+      "lat_wgs84": -4.3385704189,
+      "long_wgs84": 39.5003002115
+    },
+    {
+      "pumpid": "D/79/14",
+      "description": "Mkambani Primary School",
+      "lat_wgs84": -4.3257999961,
+      "long_wgs84": 39.4827299985
+    },
+    {
+      "pumpid": "D/82/14",
+      "description": "Mwanjamba Kwa Mwakassim A",
+      "lat_wgs84": -4.3189416409,
+      "long_wgs84": 39.4972683726
+    },
+    {
+      "pumpid": "D/83/14",
+      "description": "Mwanjamba Kwa Mwakassim B",
+      "lat_wgs84": -4.3183251625,
+      "long_wgs84": 39.4992776048
+    },
+    {
+      "pumpid": "D/84/15",
+      "description": "Kinondo - Mwembeni",
+      "lat_wgs84": -4.3522790776,
+      "long_wgs84": 39.5349430641
+    },
+    {
+      "pumpid": "D/85/15",
+      "description": "Kinondo - Kibomani Ganja la Simba",
+      "lat_wgs84": -4.3583171403,
+      "long_wgs84": 39.5291164109
+    },
+    {
+      "pumpid": "D/86/15",
+      "description": "Mwabungo - Chiuzini",
+      "lat_wgs84": -4.3476199961,
+      "long_wgs84": 39.5362699985
+    },
+    {
+      "pumpid": "D/88/15",
+      "description": "Mwabungo-Mwamua B",
+      "lat_wgs84": -4.3421479613,
+      "long_wgs84": 39.5337643598
+    },
+    {
+      "pumpid": "D/90/15",
+      "description": "Mwabungo - Mwareni",
+      "lat_wgs84": -4.3465943986,
+      "long_wgs84": 39.5271435922
+    },
+    {
+      "pumpid": "D/91/15",
+      "description": "Muhaka - Mtsangatifu I",
+      "lat_wgs84": -4.34561589,
+      "long_wgs84": 39.5162382734
+    },
+    {
+      "pumpid": "D/94/15",
+      "description": "Muhaka Primary School",
+      "lat_wgs84": -4.3401716248,
+      "long_wgs84": 39.5137832989
+    },
+    {
+      "pumpid": "D/96/15",
+      "description": "Muhaka - Chigaleni",
+      "lat_wgs84": -4.323744878,
+      "long_wgs84": 39.5114922218
+    },
+    {
+      "pumpid": "D/97/15",
+      "description": "Maboko Msafini",
+      "lat_wgs84": -4.3169404469,
+      "long_wgs84": 39.5137406087
+    },
+    {
+      "pumpid": "D/98/16",
+      "description": "Mwabungo Kolorado",
+      "lat_wgs84": -4.3408424021,
+      "long_wgs84": 39.5378188529
+    },
+    {
+      "pumpid": "D/99/16",
+      "description": "Mwabungo Stamili",
+      "lat_wgs84": -4.3337749161,
+      "long_wgs84": 39.5409860576
+    },
+    {
+      "pumpid": "E/01/26",
+      "description": "Tiwi Kizinga",
+      "lat_wgs84": -4.2231681715,
+      "long_wgs84": 39.5859615128
+    },
+    {
+      "pumpid": "E/01/27",
+      "description": "Mwamambi Primary School",
+      "lat_wgs84": -4.2766856126,
+      "long_wgs84": 39.5748820759
+    },
+    {
+      "pumpid": "E/02/26",
+      "description": "Tiwi Kizinga",
+      "lat_wgs84": -4.2224224814,
+      "long_wgs84": 39.5910879603
+    },
+    {
+      "pumpid": "E/03/26",
+      "description": "Kombani Kitsaka Madza",
+      "lat_wgs84": -4.1944091696,
+      "long_wgs84": 39.5987886097
+    },
+    {
+      "pumpid": "E/17/01",
+      "description": "Milalani",
+      "lat_wgs84": -4.4822096893,
+      "long_wgs84": 39.4585722197
+    },
+    {
+      "pumpid": "E/29/01",
+      "description": "Kinindo Amani Mosque",
+      "lat_wgs84": -4.384589996,
+      "long_wgs84": 39.5231499985
+    }
+  ],
+  "weekly": [
+    {
+      "period": 1,
+      "median": 12320.0,
+      "reporting": 195
+    },
+    {
+      "period": 2,
+      "median": 12411.0,
+      "reporting": 195
+    },
+    {
+      "period": 3,
+      "median": 11995.0,
+      "reporting": 195
+    },
+    {
+      "period": 4,
+      "median": 10537.3333333333,
+      "reporting": 186
+    },
+    {
+      "period": 5,
+      "median": 11313.9166666667,
+      "reporting": 160
+    },
+    {
+      "period": 6,
+      "median": 12340.8833333333,
+      "reporting": 262
+    },
+    {
+      "period": 7,
+      "median": 11539.0,
+      "reporting": 274
+    },
+    {
+      "period": 8,
+      "median": 11935.0,
+      "reporting": 273
+    },
+    {
+      "period": 9,
+      "median": 12130.0,
+      "reporting": 271
+    },
+    {
+      "period": 10,
+      "median": 12634.0,
+      "reporting": 271
+    },
+    {
+      "period": 11,
+      "median": 11403.0,
+      "reporting": 269
+    },
+    {
+      "period": 12,
+      "median": 9841.0,
+      "reporting": 267
+    },
+    {
+      "period": 13,
+      "median": 10232.0,
+      "reporting": 269
+    },
+    {
+      "period": 14,
+      "median": 11222.9166666667,
+      "reporting": 266
+    },
+    {
+      "period": 15,
+      "median": 8631.0,
+      "reporting": 261
+    },
+    {
+      "period": 16,
+      "median": 9664.0,
+      "reporting": 259
+    },
+    {
+      "period": 17,
+      "median": 10363.5,
+      "reporting": 259
+    },
+    {
+      "period": 18,
+      "median": 8352.0,
+      "reporting": 263
+    },
+    {
+      "period": 19,
+      "median": 4298.5,
+      "reporting": 256
+    },
+    {
+      "period": 20,
+      "median": 5477.0,
+      "reporting": 252
+    },
+    {
+      "period": 21,
+      "median": 5177.0,
+      "reporting": 252
+    },
+    {
+      "period": 22,
+      "median": 7078.75,
+      "reporting": 257
+    },
+    {
+      "period": 23,
+      "median": 7020.0,
+      "reporting": 255
+    },
+    {
+      "period": 24,
+      "median": 7424.8333333333,
+      "reporting": 250
+    },
+    {
+      "period": 25,
+      "median": 8634.5,
+      "reporting": 247
+    },
+    {
+      "period": 26,
+      "median": 4611.0,
+      "reporting": 247
+    },
+    {
+      "period": 27,
+      "median": 7124.0,
+      "reporting": 248
+    },
+    {
+      "period": 28,
+      "median": 6971.5,
+      "reporting": 248
+    },
+    {
+      "period": 29,
+      "median": 7120.0,
+      "reporting": 246
+    },
+    {
+      "period": 30,
+      "median": 7946.0,
+      "reporting": 242
+    },
+    {
+      "period": 31,
+      "median": 5957.0,
+      "reporting": 238
+    },
+    {
+      "period": 32,
+      "median": 7090.0,
+      "reporting": 243
+    },
+    {
+      "period": 33,
+      "median": 7339.0,
+      "reporting": 247
+    },
+    {
+      "period": 34,
+      "median": 6552.0,
+      "reporting": 233
+    },
+    {
+      "period": 35,
+      "median": 8536.5,
+      "reporting": 239
+    },
+    {
+      "period": 36,
+      "median": 6849.0,
+      "reporting": 237
+    },
+    {
+      "period": 37,
+      "median": 7921.5,
+      "reporting": 244
+    },
+    {
+      "period": 38,
+      "median": 8168.0,
+      "reporting": 241
+    },
+    {
+      "period": 39,
+      "median": 8640.9166666667,
+      "reporting": 240
+    },
+    {
+      "period": 40,
+      "median": 9486.0,
+      "reporting": 237
+    },
+    {
+      "period": 41,
+      "median": 6387.25,
+      "reporting": 238
+    },
+    {
+      "period": 42,
+      "median": 7281.0,
+      "reporting": 239
+    },
+    {
+      "period": 43,
+      "median": 9276.5,
+      "reporting": 230
+    },
+    {
+      "period": 44,
+      "median": 9476.0,
+      "reporting": 231
+    },
+    {
+      "period": 45,
+      "median": 5939.0,
+      "reporting": 229
+    },
+    {
+      "period": 46,
+      "median": 7054.375,
+      "reporting": 236
+    },
+    {
+      "period": 47,
+      "median": 8232.5,
+      "reporting": 238
+    },
+    {
+      "period": 48,
+      "median": 8763.0,
+      "reporting": 231
+    },
+    {
+      "period": 49,
+      "median": 7138.8333333333,
+      "reporting": 227
+    },
+    {
+      "period": 50,
+      "median": 8238.0,
+      "reporting": 231
+    },
+    {
+      "period": 51,
+      "median": 7994.5,
+      "reporting": 228
+    },
+    {
+      "period": 52,
+      "median": 8768.0,
+      "reporting": 228
+    },
+    {
+      "period": 53,
+      "median": 9926.5,
+      "reporting": 206
+    },
+    {
+      "period": 54,
+      "median": 6344.0,
+      "reporting": 202
+    },
+    {
+      "period": 55,
+      "median": 10012.0,
+      "reporting": 198
+    },
+    {
+      "period": 56,
+      "median": 10742.5,
+      "reporting": 200
+    },
+    {
+      "period": 57,
+      "median": 4884.0,
+      "reporting": 202
+    },
+    {
+      "period": 58,
+      "median": 9806.5,
+      "reporting": 204
+    },
+    {
+      "period": 59,
+      "median": 12251.0,
+      "reporting": 201
+    },
+    {
+      "period": 60,
+      "median": 11962.0,
+      "reporting": 199
+    },
+    {
+      "period": 61,
+      "median": 10932.0,
+      "reporting": 196
+    },
+    {
+      "period": 62,
+      "median": 10728.0,
+      "reporting": 193
+    },
+    {
+      "period": 63,
+      "median": 11134.5,
+      "reporting": 190
+    },
+    {
+      "period": 64,
+      "median": 8852.5,
+      "reporting": 178
+    },
+    {
+      "period": 65,
+      "median": 1464.0,
+      "reporting": 139
+    },
+    {
+      "period": 66,
+      "median": 4618.5,
+      "reporting": 176
+    },
+    {
+      "period": 67,
+      "median": 10640.0,
+      "reporting": 179
+    },
+    {
+      "period": 68,
+      "median": 6226.0,
+      "reporting": 170
+    },
+    {
+      "period": 69,
+      "median": 7238.5,
+      "reporting": 170
+    },
+    {
+      "period": 70,
+      "median": 7551.5,
+      "reporting": 166
+    },
+    {
+      "period": 71,
+      "median": 4473.0,
+      "reporting": 168
+    },
+    {
+      "period": 72,
+      "median": 6147.0,
+      "reporting": 167
+    },
+    {
+      "period": 73,
+      "median": 7552.5,
+      "reporting": 160
+    },
+    {
+      "period": 74,
+      "median": 3326.0,
+      "reporting": 156
+    },
+    {
+      "period": 75,
+      "median": 3803.0,
+      "reporting": 157
+    },
+    {
+      "period": 76,
+      "median": 6146.0,
+      "reporting": 155
+    },
+    {
+      "period": 77,
+      "median": 7941.0,
+      "reporting": 153
+    },
+    {
+      "period": 78,
+      "median": 7570.5,
+      "reporting": 150
+    },
+    {
+      "period": 79,
+      "median": 5571.0,
+      "reporting": 149
+    },
+    {
+      "period": 80,
+      "median": 6065.0,
+      "reporting": 148
+    },
+    {
+      "period": 81,
+      "median": 6280.5,
+      "reporting": 146
+    },
+    {
+      "period": 82,
+      "median": 7227.5,
+      "reporting": 144
+    },
+    {
+      "period": 83,
+      "median": 6305.0,
+      "reporting": 144
+    },
+    {
+      "period": 84,
+      "median": 6341.0,
+      "reporting": 146
+    },
+    {
+      "period": 85,
+      "median": 7389.5,
+      "reporting": 146
+    },
+    {
+      "period": 86,
+      "median": 6956.5,
+      "reporting": 146
+    },
+    {
+      "period": 87,
+      "median": 6466.5,
+      "reporting": 142
+    },
+    {
+      "period": 88,
+      "median": 7494.0,
+      "reporting": 139
+    },
+    {
+      "period": 89,
+      "median": 7363.0,
+      "reporting": 136
+    },
+    {
+      "period": 90,
+      "median": 8806.0,
+      "reporting": 133
+    },
+    {
+      "period": 91,
+      "median": 8245.0,
+      "reporting": 133
+    },
+    {
+      "period": 92,
+      "median": 7610.0,
+      "reporting": 131
+    },
+    {
+      "period": 93,
+      "median": 8362.0,
+      "reporting": 129
+    },
+    {
+      "period": 94,
+      "median": 8089.5,
+      "reporting": 132
+    },
+    {
+      "period": 95,
+      "median": 8467.5,
+      "reporting": 130
+    },
+    {
+      "period": 96,
+      "median": 7339.0,
+      "reporting": 127
+    },
+    {
+      "period": 97,
+      "median": 6858.0,
+      "reporting": 119
+    },
+    {
+      "period": 98,
+      "median": 6101.0,
+      "reporting": 113
+    },
+    {
+      "period": 99,
+      "median": 6894.0,
+      "reporting": 109
+    },
+    {
+      "period": 100,
+      "median": 7873.5,
+      "reporting": 110
+    },
+    {
+      "period": 101,
+      "median": 7063.5,
+      "reporting": 108
+    },
+    {
+      "period": 102,
+      "median": 5372.0,
+      "reporting": 97
+    },
+    {
+      "period": 103,
+      "median": 733.0,
+      "reporting": 18
+    },
+    {
+      "period": 104,
+      "median": null,
+      "reporting": 0
+    }
+  ],
+  "summary": {
+    "mode": "FULL \u2014 2014\u20132015 official weekly-volume cohort",
+    "selected_model": "persistence",
+    "training_period": [
+      1,
+      36
+    ],
+    "selection_period": [
+      37,
+      52
+    ],
+    "test_period": [
+      53,
+      104
+    ],
+    "selection_rows": 3542,
+    "test_rows": 7128,
+    "archive_end_forecasts": 0,
+    "test_coverage": 0.8141133557800224,
+    "interval_target": 0.9,
+    "interval_radius": 4923.0,
+    "validation_metrics": {
+      "persistence": {
+        "MAE": 1920.2653914925654,
+        "RMSE": 3294.809766356863,
+        "R2": 0.8688570560124466,
+        "bias": -139.09654150197628
+      },
+      "historical_mean": {
+        "MAE": 3420.601832694737,
+        "RMSE": 5421.442280733826,
+        "R2": 0.6449300521406085,
+        "bias": 852.5873995511622
+      },
+      "linear_regression": {
+        "MAE": 2302.500781520741,
+        "RMSE": 3280.232702372832,
+        "R2": 0.8700149075105188,
+        "bias": 915.3515719852348
+      },
+      "random_forest": {
+        "MAE": 1957.5689855214432,
+        "RMSE": 3208.8682449424496,
+        "R2": 0.8756092717366577,
+        "bias": -58.64343478680872
+      },
+      "gradient_boosting": {
+        "MAE": 1963.2631154001986,
+        "RMSE": 3286.6286476240066,
+        "R2": 0.869507511761989,
+        "bias": -92.09692374944372
+      },
+      "xgboost": {
+        "MAE": 1965.6259765625,
+        "RMSE": 3209.096446042094,
+        "R2": 0.8755915760993958,
+        "bias": 24.319044442062864
+      }
+    },
+    "test_metrics": {
+      "persistence": {
+        "MAE": 3014.32808174336,
+        "RMSE": 5210.425097568881,
+        "R2": 0.6939104983088542,
+        "bias": 203.44309296670409
+      },
+      "historical_mean": {
+        "MAE": 3975.3562216670207,
+        "RMSE": 6152.699087794889,
+        "R2": 0.5731910959911858,
+        "bias": 691.3585119131529
+      },
+      "linear_regression": {
+        "MAE": 2942.7855333503067,
+        "RMSE": 4769.638796462313,
+        "R2": 0.7435084259679496,
+        "bias": 257.35859375571187
+      },
+      "random_forest": {
+        "MAE": 2929.921096935237,
+        "RMSE": 4858.461093052112,
+        "R2": 0.733866479729136,
+        "bias": -74.31806905863444
+      },
+      "gradient_boosting": {
+        "MAE": 3013.285682939432,
+        "RMSE": 5019.891658855154,
+        "R2": 0.7158871946055295,
+        "bias": -40.175044084940794
+      },
+      "xgboost": {
+        "MAE": 2937.74853515625,
+        "RMSE": 4881.740058626637,
+        "R2": 0.7313100695610046,
+        "bias": 7.1763878249627036
+      }
+    },
+    "importance": {
+      "lag1": null
+    }
+  },
+  "observed": 20390,
+  "missing": 13514
+}
