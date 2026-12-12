@@ -2,7 +2,7 @@
 
 An engineering study of historical handpump reporting in Kwale County, Kenya. It combines monitoring, one-week production forecasts and anomaly review with a conceptual Afridev-style mechanism, hydraulic calculations and a hypothetical motor control laboratory. It addresses a practical question for water-system operators: what can sparse production records establish, and which questions still require measurements or a site inspection?
 
-[Open the interactive 3D twin](https://richwokello.github.io/kwale-water-pump-digital-twin/) · [GitHub repository](https://github.com/RichWOkello/kwale-water-pump-digital-twin)
+[Open the Streamlit dashboard](https://jnerg5uiq78swctftanqhk.streamlit.app/) · [Open the standalone 3D twin](https://richwokello.github.io/kwale-water-pump-digital-twin/)
 
 ![Full-cohort overview showing weekly production and reporting availability](docs/screenshots/dashboard.png)
 

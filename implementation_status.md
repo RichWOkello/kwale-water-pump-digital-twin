@@ -15,7 +15,7 @@
 | 11. Assistant | Documentation retrieval, analytical context and deterministic fallback | Browser-verified fallback. Ollama and cloud integrations require a reachable endpoint and configured model. No live model call was verified. |
 | 12. Maintenance simulation | Eight hypothetical changes with hydraulic and force comparison | Historical deviation flags cannot establish the cause or remaining useful life. |
 | 13. Quality assurance | Numerical, ingestion, leakage, dashboard, browser and dependency checks executed | See the [testing report](docs/TESTING.md). |
-| 14. Hosting | GitHub Actions CI and Pages, a Streamlit Cloud entry point and a Dockerfile | The GitHub Pages workflow publishes the browser edition. Community Cloud uses `main` and `app.py`. Docker was unavailable for an image build. |
+| 14. Hosting | GitHub Actions CI and Pages, Streamlit Community Cloud and a Dockerfile | The [standalone 3D twin](https://richwokello.github.io/kwale-water-pump-digital-twin/) and the [Streamlit dashboard](https://jnerg5uiq78swctftanqhk.streamlit.app/) are deployed. Docker was unavailable for an image build. |
 | 15. Documentation | README, technical and control methods, dictionary, evaluation, testing, user guide, mechanical specs and BOM | Executed notebook, actual screenshots and portfolio presentation accompany the reports. |
 | 16. Final execution | Full pipeline, notebook, Streamlit runtime and Fusion generation ran locally | Windows launch files and Git Bash instructions included. |
 
