@@ -212,11 +212,12 @@ with st.container(key="project_assistant"):
 if page == "Interactive 3D twin":
     web = ROOT / "web"
     simulator = (web / "index.html").read_text(encoding="utf-8-sig")
-    for script in ("three.min.js", "twin-scene.js"):
+    for script in ("three.min.js", "terrain-data.js", "terrain-textures.js", "terrain-profile.js",
+                   "terrain-render.js", "twin-scene.js"):
         payload = (web / script).read_text(encoding="utf-8-sig").replace("</script", "<\\/script")
         simulator = simulator.replace(f'<script src="{script}"></script>', f"<script>{payload}</script>")
     st.iframe(simulator,
-              height=1010, alt="Interactive Afridev-style handpump and cutaway simulation.")
+              height=1260, alt="Interactive Afridev-style handpump, cutaway and measured Kwale elevation profiles.")
 elif page == "Mechanical engineering lab":
     mechanics()
 elif page == "Hydraulic simulation":

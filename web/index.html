@@ -22,25 +22,30 @@ label{display:block;font-size:13px;font-weight:650;margin-top:10px}label output{
 input[type=range],select{width:100%;accent-color:var(--teal)}select,button{font:inherit;color:inherit;padding:7px 9px;background:#fbfdfe;border:1px solid var(--border);border-radius:9px}
 button{cursor:pointer}button:hover{background:#e5f3f5}button:focus-visible,canvas:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
 .metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px}.metric strong{display:block;font-size:clamp(19px,3vw,27px);color:#0e6380}
+#profile{margin-top:18px;padding:clamp(14px,2.2vw,26px)}.profile-head{display:flex;align-items:start;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.profile-head label{margin:0 0 5px}#profile-axis{min-width:175px}#profile-graph{display:block;width:100%;height:auto;max-height:250px;margin:12px 0}
+.profile-foot{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}.terrain-marker{font-weight:650}
 #field{margin-top:18px}#field-plot{width:100%;height:280px}#field-plot:focus-visible{outline:2px solid var(--teal)}a{color:#096e8d}
 @media(max-width:760px){.grid{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(2,1fr)}header{align-items:start;flex-direction:column}#viewport{min-height:360px;height:52vh}}
 </style>
 </head>
 <body><main>
 <header>
-<div><small>Kwale County · Kenya</small><h1>Handpump digital twin</h1><p>Conceptual Afridev-style assembly at an illustrative water collection site</p></div>
+<div><small>Kwale County · Kenya</small><h1>Handpump digital twin</h1><p>Conceptual Afridev-style assembly and measured terrain around published pump locations</p></div>
 <span class="tag">Engineering simulation</span>
 </header>
 <div class="grid">
 <section class="panel" aria-label="Three-dimensional assembly">
-<div id="viewport"><canvas id="scene" tabindex="0" aria-label="Orbit the handpump with arrow keys or by dragging. Use plus or minus to zoom."></canvas><span class="hud" id="phase">Delivery stroke</span></div>
+<div id="viewport"><canvas id="scene" tabindex="0" aria-label="Orbit the handpump or terrain with arrow keys or by dragging. Use plus or minus to zoom."></canvas><span class="hud" id="phase">Delivery stroke</span></div>
 <div class="controls"><button id="play" type="button">Pause</button><button id="reset" type="button">Reset</button>
 <button id="zoomIn" type="button">Zoom +</button><button id="zoomOut" type="button">Zoom −</button><button id="fullscreen" type="button">Fullscreen</button></div>
-<p class="note" id="scene-note">Drag or use arrow keys to orbit. Depth is compressed. The surroundings depict an illustrative site.</p>
+<p class="note" id="scene-note">Drag or use arrow keys to orbit. Vegetation and ground materials are illustrative. Underground depth is compressed.</p>
 </section>
 <section class="panel" aria-label="Operating settings">
 <h2>Operating settings</h2>
-<label for="view">Assembly view</label><select id="view"><option value="cutaway">Underground cutaway</option><option value="external">External operation</option><option value="transparent">Transparent assembly</option><option value="exploded">Exploded assembly</option><option value="inspect">Component inspection</option><option value="maintenance">Maintenance simulation</option></select>
+<label for="terrain-site">Pump location</label><select id="terrain-site" aria-describedby="terrain-location"></select>
+<p class="note" id="terrain-location"></p>
+<label for="view">Assembly view</label><select id="view"><option value="cutaway">Underground cutaway</option><option value="external">External operation</option><option value="terrain">Measured surface terrain</option><option value="transparent">Transparent assembly</option><option value="exploded">Exploded assembly</option><option value="inspect">Component inspection</option><option value="maintenance">Maintenance simulation</option></select>
 <label for="component" id="component-label" hidden>Inspect component</label><select id="component" hidden></select>
 <label for="camera">Camera preset</label><select id="camera"><option value="orbit">Three-quarter</option><option value="front">Elevation</option><option value="below">Downhole</option><option value="head">Pump head</option></select>
 <label for="lighting">Lighting</label><select id="lighting"><option value="day">Day</option><option value="night">Night</option></select>
@@ -62,6 +67,12 @@ button{cursor:pointer}button:hover{background:#e5f3f5}button:focus-visible,canva
 <div class="panel metric"><small>Useful hydraulic power</small><strong id="power">—</strong><small>W</small></div>
 </div>
 <p class="note">Water animation indicates the delivery path. The Afridev reference bore is 50 mm and the maximum stroke is 225 mm. <a href="https://rural-water-supply.net/en/resources/318" target="_blank" rel="noopener">RWSN Afridev specification</a></p>
+<section class="panel" id="profile" aria-labelledby="profile-heading">
+<div class="profile-head"><div><h2 id="profile-heading">Measured land profile</h2><p class="note" id="profile-summary"></p></div>
+<div><label for="profile-axis">Section direction</label><select id="profile-axis"><option value="east">West to east</option><option value="north">South to north</option></select></div></div>
+<svg id="profile-graph" viewBox="0 0 760 235" role="img" aria-label="Elevation profile through the selected published pump location"></svg>
+<div class="profile-foot"><p class="note">Elevation relative to mean sea level. The profile uses ~30 m elevation data and does not resolve the pump apron or borehole. <a href="https://registry.opendata.aws/terrain-tiles/" target="_blank" rel="noopener">Mapzen / Tilezen elevation source</a></p><button id="profile-download" type="button">Download profile CSV</button></div>
+</section>
 <section class="panel" id="field" hidden>
 <h2>Historical field monitoring</h2><p class="note" id="field-status"></p>
 <label for="field-view">Chart</label><select id="field-view"><option value="map">Publisher WGS84 pump locations</option><option value="trend">Median reported volume</option><option value="availability">Reporting pumps</option></select>
@@ -72,6 +83,10 @@ button{cursor:pointer}button:hover{background:#e5f3f5}button:focus-visible,canva
 </section>
 </main>
 <script src="three.min.js"></script>
+<script src="terrain-data.js"></script>
+<script src="terrain-textures.js"></script>
+<script src="terrain-profile.js"></script>
+<script src="terrain-render.js"></script>
 <script src="twin-scene.js"></script>
 <script src="field-view.js"></script>
 </body>
