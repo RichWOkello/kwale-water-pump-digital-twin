@@ -232,7 +232,13 @@ def set_mode(design, mode):
             occ.isLightBulbOn = not regional
     for joint in root.asBuiltJoints:
         joint.isLightBulbOn = False
+    adsk.doEvents()
     scene_camera(design,mode)
+    if regional:
+        adsk.doEvents()
+        adsk.core.Application.get().activeViewport.fit()
+        scene_camera(design,mode)
+    adsk.doEvents()
 
 
 def pose(design, phase, geo):
