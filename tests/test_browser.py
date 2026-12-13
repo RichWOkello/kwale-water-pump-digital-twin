@@ -61,8 +61,10 @@ def test_browser_twin_and_field_plot(browser_page):
     page.wait_for_function("Number(document.querySelector('#flow').textContent) > 8")
     assert page.locator("#view").input_value() == "cutaway"
     assert page.locator("#lighting").input_value() == "day"
+    page.get_by_text("Simulated water level", exact=True).wait_for()
     page.locator("#view").select_option("terrain")
     page.get_by_text("Mabovo Mrima · measured elevation", exact=True).wait_for()
+    assert not page.locator("#water-level").is_visible()
     assert page.locator("#terrain-location").inner_text().endswith("m at pump")
     assert "65 samples at 30 m spacing" in page.locator("#profile-summary").inner_text()
     page.locator("#terrain-site").select_option("A/01/12")

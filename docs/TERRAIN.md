@@ -11,7 +11,7 @@ The measured-terrain view uses public elevations around four pump coordinates fr
 | Mwisho wa Shamba | 25 m | 6–34 m |
 | Mwachitsozi | 25 m | 12–32 m |
 
-The close-up assembly displays a small interpolated portion of the same terrain around the published coordinate. The renderer places a conceptual pump and apron at that point and uses illustrated vegetation. The underground layers, water level, borehole dimensions and installation details are conceptual. The elevation tile cannot resolve a pump apron, vegetation at the exact site, subsurface materials, water-table depth or surveyed grades. Near-zero coastal elevations should be interpreted at the accuracy of the underlying raster.
+The close-up assembly displays a small interpolated portion of the same terrain around the published coordinate. The renderer places a conceptual pump and apron at that point and uses illustrated vegetation. In the cutaway, irregular soil contacts indicate the schematic layers and the water-level label follows the water surface inside the casing. The elevation tile cannot resolve a pump apron, vegetation at the exact site, subsurface materials, water-table depth or surveyed grades. Near-zero coastal elevations should be interpreted at the accuracy of the underlying raster.
 
 The ground and concrete use diffuse and normal textures, resized from Poly Haven’s CC0 assets. The materials add surface detail to the conceptual close-up and are not maps of the actual groundcover. [Red Laterite Soil Stones](https://polyhaven.com/a/red_laterite_soil_stones) · [Granular Concrete](https://polyhaven.com/a/granular_concrete) · [Poly Haven licence](https://polyhaven.com/license)
 

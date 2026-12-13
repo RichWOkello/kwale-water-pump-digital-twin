@@ -62,6 +62,21 @@ def write_stl(path, triangles):
             stream.write(struct.pack("<12fH", 0, 0, 0, *(value for p in triangle for value in p), 0))
 
 
+def section_horizon(x, y, depth):
+    """Shared boundaries between illustrative soil layers, in millimetres."""
+    return -depth + 56 * math.sin(x / 335 + y / 560) + 23 * math.sin(x / 148 - y / 191)
+
+
+def erode_cut_face(triangles):
+    """Shape the exposed face and taper the change into the undisturbed surface."""
+    def point(x, y, z):
+        exposure = max(0, min(1, (1650 - y) / 1260))
+        recess = 145 * math.exp(-(x / 900)**2) + 32 * math.sin(x / 103 + z / 157)
+        edge = math.sin(x / 330) * math.cos(z / 230) * 35
+        return x + edge * exposure, y + exposure * recess, z
+    return [tuple(point(*vertex) for vertex in triangle) for triangle in triangles]
+
+
 def flow_pose(phase):
     phase %= 1
     handle_degrees = 30 * math.cos(2 * math.pi * phase)

@@ -4,6 +4,7 @@
   const id = name => document.getElementById(name);
   const canvas = id("scene");
   const viewport = id("viewport");
+  const waterLabel = id("water-level");
   const V = (x, y, z) => new THREE.Vector3(x, y, z);
   let renderer;
   try {
@@ -47,23 +48,6 @@
     randomState = (1664525 * randomState + 1013904223) >>> 0;
     return randomState / 2 ** 32;
   }
-  function texture(base, roughness, repeat) {
-    const image = document.createElement("canvas");
-    image.width = image.height = 128;
-    const context = image.getContext("2d");
-    const pixels = context.createImageData(128, 128);
-    for (let i = 0; i < pixels.data.length; i += 4) {
-      const offset = (random() - .5) * roughness;
-      for (let channel = 0; channel < 3; channel++) pixels.data[i + channel] = base[channel] + offset;
-      pixels.data[i + 3] = 255;
-    }
-    context.putImageData(pixels, 0, 0);
-    const map = new THREE.CanvasTexture(image);
-    map.colorSpace = THREE.SRGBColorSpace;
-    map.wrapS = map.wrapT = THREE.RepeatWrapping;
-    map.repeat.set(repeat, repeat);
-    return map;
-  }
   const mat = (color, roughness=.65, metalness=0) =>
     new THREE.MeshStandardMaterial({color, roughness, metalness});
   const steel = mat(0x9eacb0, .43, .71);
@@ -71,8 +55,8 @@
   const brass = mat(0xb78b41, .33, .56);
   const pvc = mat(0xf0e7d3);
   const rubber = mat(0x35444b);
-  const water = new THREE.MeshStandardMaterial({color:0x35bdec, roughness:.22,
-    metalness:.1, transparent:true, opacity:.72, depthWrite:false});
+  const water = new THREE.MeshPhysicalMaterial({color:0x77c7d9, roughness:.16,
+    clearcoat:.9, clearcoatRoughness:.10, ior:1.333, transparent:true, opacity:.64, depthWrite:false});
   const concrete = terrainRenderer.surfaceMaterial("concrete", 1, request);
   const earth = terrainRenderer.surfaceMaterial("ground", 1, request);
   const components = new Map();
@@ -158,8 +142,13 @@
   const foot = part("Foot valve", V(0,-2.68,0));
   tube(V(0,-.025,0),V(0,.02,0),.07,brass,foot);
   const footDisk = tube(V(0,.025,0),V(0,.047,0),.045,steel,foot);
-  const reservoir = part("Groundwater zone", V(0,-2.6,0));
-  box([1.3,.08,.86], water, reservoir);
+  const reservoir = part("Water level in borehole", V(0,-2.70,0));
+  // The water display belongs inside the cut borehole, not in a separate hovering surface.
+  const waterColumn = tube(V(0,0,0),V(0,1,0),.110,water,reservoir,"half");
+  waterColumn.castShadow=false;
+  const waterline=mesh(new THREE.TorusGeometry(.110,.008,8,36),water,reservoir);
+  waterline.rotation.x = -Math.PI/2;
+  waterline.castShadow = false;
   const surface = new THREE.Group();
   const geology = new THREE.Group();
   const regional = new THREE.Group();
@@ -174,15 +163,6 @@
   mesh(new THREE.SphereGeometry(13,16,12),beacon,centreMarker,V(0,43,0));
   const circle = mesh(new THREE.TorusGeometry(26,2.7,8,35),beacon,centreMarker,V(0,2,0));
   circle.rotation.x=-Math.PI/2;
-  const strata = [[1.05,[173,124,75]],[.95,[139,99,80]],[1.0,[102,84,72]]];
-  let depth = -.17;
-  for (const [height,color] of strata) {
-    const material = new THREE.MeshStandardMaterial({map:texture(color, 49, 4), roughness:.98});
-    const y = depth-height/2;
-    box([4.7,height,.95],material,geology,V(0,y,-.9));
-    for (const side of [-1,1]) box([.83,height,1.1],material,geology,V(side*1.94,y,.12));
-    depth -= height;
-  }
   function clearMeshGroup(group, permanent) {
     const geometries = new Set(), materials = new Set();
     for (const child of [...group.children]) {
@@ -199,17 +179,33 @@
   function loadSite() {
     clearMeshGroup(terrainSurface);
     clearMeshGroup(regional,centreMarker);
+    clearMeshGroup(geology);
     const site = relief?.current();
     const sample = (east,south) => site ? relief.elevation(site,east,south)-site.center/10-.15 : -.15;
     randomState = 1471;
     ground = terrainRenderer.closeGround(sample,earth,false);
     cutGround = terrainRenderer.closeGround(sample,earth,true);
     terrainSurface.add(ground,cutGround,terrainRenderer.vegetation(sample,random));
+    geology.add(terrainRenderer.soilSection(sample,earth));
     if (site) regional.add(terrainRenderer.rangeMesh(site));
   }
   const pails = new THREE.Group();
   surface.add(pails);
-  tube(V(-.54,.012,0),V(-.54,.22,0),.096,mat(0xd2a63b),pails,"open");
+  const bucketPaint = mat(0xc3a160, .65, .12);
+  const bucketX=-.61;
+  const pail = mesh(new THREE.CylinderGeometry(.102,.078,.22,36,1,true),bucketPaint,pails,V(bucketX,.11,0));
+  pail.material.side=THREE.DoubleSide;
+  tube(V(bucketX,.006,0),V(bucketX,.018,0),.079,bucketPaint,pails);
+  const rim=mesh(new THREE.TorusGeometry(.101,.0065,8,36),bucketPaint,pails,V(bucketX,.22,0));
+  rim.rotation.x=-Math.PI/2;
+  const collected=mesh(new THREE.CircleGeometry(.091,40),water,pails,V(bucketX,.135,0));
+  collected.rotation.x=-Math.PI/2;
+  collected.castShadow=false;
+  const jetPieces = Array.from({length:8},() => {
+    const piece=mesh(new THREE.CylinderGeometry(1,1,1,10),water,scene);
+    piece.castShadow=false;
+    return piece;
+  });
   const stream = new THREE.InstancedMesh(new THREE.SphereGeometry(.014,8,6),water,36);
   stream.frustumCulled = false;
   scene.add(stream);
@@ -267,7 +263,7 @@
     id("camera").disabled = land;
     id("scene-note").textContent = land
       ? "Measured surface elevations at true vertical scale. The marker identifies the published pump coordinate."
-      : "Drag or use arrow keys to orbit. Vegetation and ground materials are illustrative. Underground depth and layers are conceptual.";
+      : "Drag or use arrow keys to orbit. Vegetation, underground layers and the displayed water level are illustrative. Depth is compressed.";
     if (inspection) {
       target = components.get(id("component").value).origin.clone();
       distance = /main|rod|casing|apron/i.test(id("component").value) ? 5.3 : 2.25;
@@ -292,7 +288,7 @@
     geology.visible = !land && !external && !inspect && !explode;
     ground.visible = external;
     cutGround.visible = !external;
-    pails.visible = external;
+    pails.visible = !land && !inspect && !explode;
     let i = 0;
     for (const [name, entry] of components) {
       entry.group.position.copy(entry.origin);
@@ -318,17 +314,36 @@
     rod.position.y += motion;
     check.position.y += motion + (rising ? 0 : .025);
     footDisk.position.y = rising ? .053 : .037;
-    reservoir.position.y = -.4-2.2*Math.min(1,p.head/45);
+    const displayedLevel = -.4-2.2*Math.min(1,p.head/45);
+    const waterHeight = displayedLevel-reservoir.position.y;
+    waterColumn.scale.y = waterHeight;
+    waterColumn.position.y = waterHeight/2;
+    waterline.position.y = waterHeight;
     if (maintenance && id("fault").value !== "normal") {
       piston.position.x += .18;
       foot.position.x -= .18;
     }
     stream.visible = !land && !inspect && !explode && p.flow > 0;
+    const jetPosition = (t) => V(-.49-.385*t,.625-.06*t-4.905*t*t,0);
+    const visibleJet = stream.visible && rising;
+    for (const [i,piece] of jetPieces.entries()) {
+      piece.visible=visibleJet;
+      if (!visibleJet) continue;
+      const t=i*.015, a=jetPosition(t), b=jetPosition(t+.015);
+      const width=Math.min(.029,Math.sqrt(2*p.flow/(Math.PI*Math.hypot(.385,.06+9.81*t))));
+      piece.position.copy(a).add(b).multiplyScalar(.5);
+      piece.quaternion.setFromUnitVectors(V(0,1,0),b.clone().sub(a).normalize());
+      piece.scale.set(width,a.distanceTo(b)*1.03,width);
+    }
     if (stream.visible) {
       const gain = Math.min(1,p.flow/.00017);
       for (let n=0; n<36; n++) {
         const t = (n/18 + phase*3) % 1;
-        if (n < 18) particle.position.set(-.49-t*.23,.625-t*t*.58,Math.sin(n*4)*.025*t);
+        if (n < 18) {
+          const travel=.13+t*.18;
+          particle.position.copy(jetPosition(travel));
+          particle.position.z=Math.sin(n*4)*.023*t;
+        }
         else particle.position.set(.026,-2.62+t*3.24,0);
         particle.scale.setScalar(rising && (n < 18 || !external) ? .65 + gain*.55 : 0);
         particle.updateMatrix();
@@ -337,7 +352,7 @@
       stream.instanceMatrix.needsUpdate = true;
     }
     const night = id("lighting").value === "night";
-    scene.background.set(night ? 0x273e55 : 0xc7e2ed);
+    scene.background.set(night ? 0x273e55 : land || external ? 0xc7e2ed : 0xdce7e6);
     scene.fog.color.copy(scene.background);
     scene.fog.near = land ? 4500 : 13;
     scene.fog.far = land ? 8000 : 38;
@@ -355,6 +370,14 @@
     camera.position.copy(target).add(V(Math.sin(angle)*Math.cos(elevation)*fit,
       Math.sin(elevation)*fit,Math.cos(angle)*Math.cos(elevation)*fit));
     camera.lookAt(target);
+    camera.updateMatrixWorld();
+    const showLevel = !land && !external && !inspect && !explode;
+    if (showLevel) {
+      const marker=V(.11,displayedLevel,0).project(camera);
+      waterLabel.hidden = marker.z>1 || marker.x<-.95 || marker.x>.63 || Math.abs(marker.y)>.9;
+      waterLabel.style.left=`${(marker.x+1)*50}%`;
+      waterLabel.style.top=`${(1-marker.y)*50}%`;
+    } else waterLabel.hidden = true;
     const ratio = renderer.getPixelRatio();
     if (canvas.width !== Math.floor(dimensions.width * ratio) ||
         canvas.height !== Math.floor(dimensions.height * ratio)) {
