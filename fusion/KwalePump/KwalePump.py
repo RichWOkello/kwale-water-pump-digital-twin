@@ -12,10 +12,10 @@ REAL = adsk.core.ValueInput.createByReal
 OUTPUT_DIR = None
 
 
-def occurrence(parent, name, x=0, y=0, z=0, tilt=0, fixed=False):
+def occurrence(parent, name, x=0, y=0, z=0, tilt=0, fixed=False, tilt_axis=(1, 0, 0)):
     transform = adsk.core.Matrix3D.create()
     if tilt:
-        transform.setToRotation(math.radians(tilt), VECTOR(1, 0, 0), P(0, 0, 0))
+        transform.setToRotation(math.radians(tilt), VECTOR(*tilt_axis), P(0, 0, 0))
     transform.translation = VECTOR(x / 10, y / 10, z / 10)
     result = parent.occurrences.addNewComponent(transform)
     result.component.name = name
@@ -41,8 +41,8 @@ def circle_solid(occ, name, outside, thickness, inside=None):
     return body
 
 
-def cylinder(parent, name, od, span, z, inner=None, *, x=0, y=0, tilt=0, fixed=False):
-    result = occurrence(parent, name, x, y, z, tilt, fixed)
+def cylinder(parent, name, od, span, z, inner=None, *, x=0, y=0, tilt=0, fixed=False, tilt_axis=(1, 0, 0)):
+    result = occurrence(parent, name, x, y, z, tilt, fixed, tilt_axis)
     circle_solid(result, name, od, span, inner)
     return result
 
@@ -80,7 +80,7 @@ def motion(root, guide, handle, rod, maximum_stroke):
     return pivot, slide, link
 
 
-def run(context):
+def create_design(site_outlet=False):
     app = adsk.core.Application.get()
     app.documents.add(adsk.core.DocumentTypes.FusionDesignDocumentType)
     design = adsk.fusion.Design.cast(app.activeProduct)
@@ -100,8 +100,12 @@ def run(context):
     cylinder(base, "Concrete foundation", (1000, "1000 mm"), "150 mm", -150, (156, "156 mm"))
     cylinder(base, "Stand", (220, "220 mm"), "750 mm", 0, (190, "190 mm"))
     cylinder(base, "Pump housing", (265, "265 mm"), "220 mm", 750, (210, "210 mm"))
-    cylinder(base, "Outlet", (64, "64 mm"), "175 mm", 795, (48, "48 mm"),
-             x=-98, y=114, tilt=90)
+    if site_outlet:
+        cylinder(base, "Outlet", (64, "64 mm"), "175 mm", 784, (48, "48 mm"),
+                 x=-102, tilt=-100, tilt_axis=(0, 1, 0))
+    else:
+        cylinder(base, "Outlet", (64, "64 mm"), "175 mm", 795, (48, "48 mm"),
+                 x=-98, y=114, tilt=90)
     cylinder(base, "Pivot pin", (28, "28 mm"), "260 mm", 1020, x=180, y=130, tilt=90)
     for y in (-104, 120):
         cylinder(base, "Pivot bush", (49, "49 mm"), "16 mm", 1020,
@@ -136,6 +140,13 @@ def run(context):
     section = sections.add(sections.createInput(root.xZConstructionPlane, 0))
     section.name = "Borehole centreline section"
     section.isLightBulbOn = False
+    return design
+
+
+def run(context):
+    app = adsk.core.Application.get()
+    design = create_design()
+    root = design.rootComponent
     app.activeViewport.fit()
     directory = OUTPUT_DIR or (Path(__file__).resolve().parents[1] if "__file__" in globals() else None)
     if directory:

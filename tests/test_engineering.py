@@ -13,9 +13,28 @@ from download_data import FILES, RAW, inspect
 from engineering import (Pump, control_experiment, hydraulics, rate_options,
                          sampling_rate, signal_analysis, stroke_cycle)
 from forecasting import FEATURES, forecast_report, isolation_review, pump_summary
+from fusion.KwaleSite import site_geometry
 from twin import PREVIEW, features, load_data
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+def test_fusion_site_grid_axes_and_delivery_phase():
+    site = site_geometry.read_site(ROOT / "web" / "terrain-data.js")
+    size, step = site["size"], site["step"]
+    centre = size // 2 * size + size // 2
+    assert site["name"] == "Mabovo Mrima" and (size - 1) * step == 1920
+    assert site_geometry.sample(site, 0, 0) == 0
+    assert site_geometry.sample(site, step, 0) == pytest.approx((site["height"][centre + 1] - site["center"]) / 10)
+    assert site_geometry.sample(site, 0, step) == pytest.approx((site["height"][centre - size] - site["center"]) / 10)
+    assert site_geometry.flow_pose(0) == (30, 0)
+    assert site_geometry.flow_pose(.5) == (-30, None)
+    assert site_geometry.flow_pose(.76)[1] is None
+    start = site_geometry.jet_point(0)
+    falling = site_geometry.jet_point(.3)
+    assert falling[0] < start[0] and falling[2] < start[2]
+    assert 2 < site_geometry.jet_radius(0) < 2.4
+    assert site_geometry.jet_radius(.1) < site_geometry.jet_radius(0)
 
 
 def test_hydraulics_against_lossless_case():
