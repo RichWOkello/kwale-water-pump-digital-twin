@@ -130,6 +130,83 @@
     return ground;
   }
 
+  function soilSection(sample, surface) {
+    const group = new Group();
+    const stops = [0, .42, 1.16, 2.06, 3.31];
+    const tones = [0xe2c1a0, 0xba9473, 0x9f8677, 0x776e66];
+    const fill = [0x78533d, 0x654736, 0x52463c, 0x404441];
+    const wave = (x, z, band) => .09 * Math.sin(x*3.4+z*.7+band) +
+      .04 * Math.sin(x*9.2-z*2.6+band*.7);
+    // Front and side faces follow the same undulating horizons. The open centre exposes the casing.
+    const outline = [[-2.8,.30],[-1.32,.13],[-.94,-.24],[-.71,-1.08],
+      [.67,-1.08],[.97,-.33],[1.42,.17],[2.8,.29],[2.8,-1.5]];
+    const cap = [], capUV = [];
+    for (let segment=1; segment<outline.length-1; segment++) {
+      const [x0,z0]=outline[segment-1], [x1,z1]=outline[segment];
+      const steps=Math.ceil(Math.abs(x1-x0)*16);
+      for (let col=0; col<steps; col++) {
+        const u=col/steps, v=(col+1)/steps;
+        const a=[x0+(x1-x0)*u,z0+(z1-z0)*u], b=[x0+(x1-x0)*v,z0+(z1-z0)*v];
+        for (const [x,z] of [a,[a[0],-1.5],[b[0],-1.5],a,[b[0],-1.5],b]) {
+          cap.push(x,sample(x,z),z);
+          capUV.push(x/2,z/2);
+        }
+      }
+    }
+    const capGeometry=new THREE.BufferGeometry();
+    capGeometry.setAttribute("position",new THREE.Float32BufferAttribute(cap,3));
+    capGeometry.setAttribute("uv",new THREE.Float32BufferAttribute(capUV,2));
+    capGeometry.computeVertexNormals();
+    const topMaterial=surface.clone();
+    topMaterial.side=THREE.DoubleSide;
+    const topFace=new Mesh(capGeometry,topMaterial);
+    topFace.receiveShadow=true;
+    group.add(topFace);
+    for (let band=0; band<tones.length; band++) {
+      const points=[], uvs=[], colors=[], triangles=[];
+      for (let segment=1; segment<outline.length; segment++) {
+        const [x0,z0]=outline[segment-1], [x1,z1]=outline[segment];
+        const columns=Math.max(5,Math.ceil(14*Math.hypot(x1-x0,z1-z0)));
+        const rows=Math.ceil((stops[band+1]-stops[band])*14);
+        const start=points.length/3;
+        for (let r=0; r<=rows; r++) for (let c=0; c<=columns; c++) {
+          const u=c/columns, v=r/rows;
+          const x=x0+(x1-x0)*u, z=z0+(z1-z0)*u;
+          const top=sample(x,z);
+          const upper=top-stops[band]+(band ? wave(x,z,band) : 0);
+          const lower=top-stops[band+1]+wave(x,z,band+1);
+          const y=upper+(lower-upper)*v;
+          const grain=.037*Math.sin(x*27+y*14+z*9)+.025*Math.sin(x*47-y*20-z*15);
+          const tint=.83+.15*Math.sin(x*3.9+y*7+z*6)*Math.cos(x*5.4-y*8.1);
+          points.push(x,y,z+grain);
+          uvs.push((x+z*.43)*1.05,y*1.22);
+          colors.push(tint+.07,tint+.03,tint);
+          if (c<columns && r<rows) {
+            const a=start+r*(columns+1)+c, b=a+1, d=a+columns+1;
+            triangles.push(a,d,b,b,d,d+1);
+          }
+        }
+      }
+      const geometry=new THREE.BufferGeometry();
+      geometry.setAttribute("position",new THREE.Float32BufferAttribute(points,3));
+      geometry.setAttribute("uv",new THREE.Float32BufferAttribute(uvs,2));
+      geometry.setAttribute("color",new THREE.Float32BufferAttribute(colors,3));
+      geometry.setIndex(triangles);
+      geometry.computeVertexNormals();
+      const material=surface.clone();
+      material.color.set(tones[band]);
+      material.emissive.set(fill[band]);
+      material.emissiveIntensity=.38;
+      material.side=THREE.DoubleSide;
+      material.vertexColors=true;
+      material.normalScale.set(.92,.92);
+      const face=new Mesh(geometry,material);
+      face.receiveShadow=true;
+      group.add(face);
+    }
+    return group;
+  }
+
   function vegetation(sample, random) {
     const landscape = new Group();
     const bark = new MeshStandardMaterial({color:0x5d4b36,roughness:.98});
@@ -209,5 +286,5 @@
     return landscape;
   }
 
-  globalThis.KwaleTerrainRender = {surfaceMaterial,outdoorLight,rangeMesh,closeGround,vegetation};
+  globalThis.KwaleTerrainRender = {surfaceMaterial,outdoorLight,rangeMesh,closeGround,soilSection,vegetation};
 })();

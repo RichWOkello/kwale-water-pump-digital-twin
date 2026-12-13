@@ -131,19 +131,25 @@ def add_terrain(base, root, site, appearance, geo):
     local = base.occurrence(root, LOCAL, fixed=True)
     ground = local.component
     slope = lambda x,y: 1000*geo.sample(site,x/1000,y/1000)
+    first = lambda x,y: geo.section_horizon(x,y,510)
+    second = lambda x,y: geo.section_horizon(x,y,1320)
+    third = lambda x,y: geo.section_horizon(x,y,2140)
     rows = [
-        ("Interpolated local ground surface", (127,89,57), -3400, 3400, 1650, 6500,
+        ("Interpolated local ground surface", (134,100,72), -2520, 2520, 1650, 4100,
          lambda x,y: slope(x,y)-170, lambda x,y: slope(x,y)-365),
-        ("Lateritic topsoil | illustrative", (151,95,61), -2000,2000, 390,1650,
-         lambda x,y: slope(x,y)-170, lambda x,y: -840+34*math.sin(x/620)),
-        ("Weathered subsoil | illustrative", (130,91,69), -2000,2000, 390,1650,
-         lambda x,y: -840+34*math.sin(x/620), lambda x,y: -1710+45*math.sin(x/490)),
-        ("Substrate | illustrative", (88,75,64), -2000,2000, 390,1650,
-         lambda x,y: -1710+45*math.sin(x/490), lambda x,y: -3030),
+        ("Lateritic topsoil | illustrative", (143,104,73), -2000,2000, 390,1650,
+         lambda x,y: slope(x,y)-170, first),
+        ("Weathered subsoil | illustrative", (129,91,67), -2000,2000, 390,1650, first, second),
+        ("Weathered rock | illustrative", (110,88,74), -2000,2000, 390,1650, second, third),
+        ("Saturated formation | illustrative", (78,78,70), -2000,2000, 390,1650,
+         third, lambda x,y: -3030),
     ]
-    for name, rgb, west, east, south, north, upper, lower in rows:
+    for index, (name, rgb, west, east, south, north, upper, lower) in enumerate(rows):
         color = appearance.appearance("Plastic - Matte (Gray)", name, rgb)
-        insert_mesh(ground,name,geo.heightfield(west,east,south,north,18,upper,lower),color,geo)
+        triangles = geo.heightfield(west,east,south,north,24,upper,lower)
+        if index:
+            triangles = geo.erode_cut_face(triangles)
+        insert_mesh(ground,name,triangles,color,geo)
 
 
 def dress_pump(root, appearance):
@@ -165,7 +171,7 @@ def dress_pump(root, appearance):
                 body.appearance = blue
             elif name in ("Rising main", "Borehole casing", "Cylinder liner"):
                 body.appearance = pipe
-                body.opacity = .24 if name == "Borehole casing" else .42
+                body.opacity = .13 if name == "Borehole casing" else .42
             elif name == "Concrete foundation":
                 body.appearance = concrete
         if name == "Reservoir reference volume":
@@ -186,9 +192,13 @@ def add_water(base, root, look, geo):
     manager = adsk.fusion.TemporaryBRepManager.get()
     group = base.occurrence(root,WATER,fixed=True).component
     water = look.appearance("Water - Swimming Pool")
+    water_level = look.appearance("Plastic - Translucent Glossy (Blue)", "Borehole water display", (62,153,175))
     droplet = look.appearance("Plastic - Glossy (Blue)", "Illustrative water tracer",(23,154,199))
-    volume = manager.createCylinderOrCone(P(0,12,-242),66,P(0,12,-224),66)
-    solids(group,"Illustrative groundwater pool",[volume],water,.51)
+    column = manager.createCylinderOrCone(P(0,0,-269),6.61,P(0,0,-182),6.61)
+    pipe_zone = manager.createCylinderOrCone(P(0,0,-270),3.21,P(0,0,-181),3.21)
+    if not manager.booleanOperation(column, pipe_zone, adsk.fusion.BooleanTypes.DifferenceBooleanType):
+        raise RuntimeError("Could not section the water inside the borehole")
+    solids(group,"Borehole water below illustrative water level",[column],water_level,.78)
     rising = manager.createCylinderOrCone(P(0,0,-199),1.85,P(0,0,73.5),1.85)
     rod_space = manager.createCylinderOrCone(P(0,0,-200),.83,P(0,0,74),.83)
     if not manager.booleanOperation(rising, rod_space, adsk.fusion.BooleanTypes.DifferenceBooleanType):
