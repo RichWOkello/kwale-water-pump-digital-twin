@@ -202,9 +202,11 @@ def add_water(base, root, look, geo):
     for phase in range(4):
         visible=base.occurrence(root,f"Delivery water | phase {phase+1}")
         droplets=[]
-        jet_steps = [geo.jet_point(i*(.015+phase*.001)) for i in range(7)]
-        for start,end in zip(jet_steps,jet_steps[1:]):
-            droplets.append(manager.createCylinderOrCone(P(*start),.65,P(*end),.61))
+        jet_times = [i*(.015+phase*.001) for i in range(7)]
+        for start,end in zip(jet_times,jet_times[1:]):
+            droplets.append(manager.createCylinderOrCone(
+                P(*geo.jet_point(start)),geo.jet_radius(start),
+                P(*geo.jet_point(end)),geo.jet_radius(end)))
         for particle in range(10):
             t=.1+(particle+phase/4)*.024
             if t < .319:

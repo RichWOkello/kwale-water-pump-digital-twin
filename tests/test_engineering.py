@@ -33,6 +33,8 @@ def test_fusion_site_grid_axes_and_delivery_phase():
     start = site_geometry.jet_point(0)
     falling = site_geometry.jet_point(.3)
     assert falling[0] < start[0] and falling[2] < start[2]
+    assert 2 < site_geometry.jet_radius(0) < 2.4
+    assert site_geometry.jet_radius(.1) < site_geometry.jet_radius(0)
 
 
 def test_hydraulics_against_lossless_case():

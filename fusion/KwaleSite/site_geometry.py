@@ -72,3 +72,10 @@ def flow_pose(phase):
 def jet_point(seconds):
     """Centimetres along the visible outlet trajectory for the nominal 8.5 L/min case."""
     return (-27.43 - 20 * seconds, 0, 75.36 - 3.5 * seconds - 490.5 * seconds**2)
+
+
+def jet_radius(seconds):
+    """Jet radius in centimetres from continuity until the stream breaks up."""
+    delivery_rate = 2 * 8.48 * 1000 / 60  # cm³/s over the delivery half-cycle
+    speed = math.hypot(20, 3.5 + 981 * seconds)
+    return math.sqrt(delivery_rate / (math.pi * speed))
