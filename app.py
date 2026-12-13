@@ -1,6 +1,8 @@
 ﻿"""Kwale field analytics and independent engineering simulations."""
 import json
+import re
 from pathlib import Path
+from urllib.parse import urljoin, urlsplit
 
 import pandas as pd
 import plotly.express as px
@@ -14,6 +16,9 @@ from forecasting import forecast_report, isolation_review, pump_summary
 from twin import PREVIEW, data_mode, features, load_data, review_table
 
 ROOT = Path(__file__).resolve().parent
+DOCS_URL = "https://github.com/RichWOkello/kwale-water-pump-digital-twin/blob/main/docs/"
+DOCS_RAW_URL = "https://raw.githubusercontent.com/RichWOkello/kwale-water-pump-digital-twin/main/docs/"
+DOC_LINK = re.compile(r"(!?\[[^\]\n]*\]\()([^\s()<>]+)(?=\))")
 PALETTE = ["#096e8d", "#087f74", "#aa521c", "#545f9f", "#657785"]
 WORKSPACES = {
     "Executive overview": "space_dashboard",
@@ -54,6 +59,19 @@ def assessment(frame):
 
 def read_doc(name):
     return (ROOT / "docs" / name).read_text(encoding="utf-8-sig")
+
+
+def dashboard_markdown(markdown):
+    """Resolve the inline file links used by the repository documents."""
+    def resolve(match):
+        label, destination = match.groups()
+        url = urlsplit(destination)
+        if url.scheme or not url.path or destination.startswith("/"):
+            return match.group()
+        base = DOCS_RAW_URL if label.startswith("!") or url.path.endswith(".f3d") else DOCS_URL
+        return label + urljoin(base, destination)
+
+    return DOC_LINK.sub(resolve, markdown)
 
 
 def summary_metrics(items):
@@ -236,11 +254,13 @@ elif page == "Anomalies and maintenance":
     maintenance()
 elif page == "Engineering documentation":
     doc = st.selectbox("Document", ["ENGINEERING.md", "MECHANICAL.md", "USER_GUIDE.md",
-                                    "TESTING.md", "MODEL_EVALUATION.md", "DATA_DICTIONARY.md"])
-    st.markdown(read_doc(doc))
-    st.download_button("Download document", read_doc(doc), doc, "text/markdown")
+                                    "TESTING.md", "MODEL_EVALUATION.md", "DATA_DICTIONARY.md",
+                                    "FUSION_SITE.md", "TERRAIN.md"])
+    source = read_doc(doc)
+    st.markdown(dashboard_markdown(source))
+    st.download_button("Download document", source, doc, "text/markdown")
 elif page == "Project methodology":
-    st.markdown(read_doc("METHODOLOGY.md"))
+    st.markdown(dashboard_markdown(read_doc("METHODOLOGY.md")))
 elif field is None:
     st.error("Weekly volume data could not be loaded. Inspect the source validation error in the sidebar.")
 elif page == "Executive overview":

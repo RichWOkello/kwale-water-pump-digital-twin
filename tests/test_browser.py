@@ -5,7 +5,7 @@ from pathlib import Path
 from threading import Thread
 
 import pytest
-from playwright.sync_api import Error, sync_playwright
+from playwright.sync_api import Error, expect, sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -118,3 +118,30 @@ def test_running_dashboard_browser(browser_page):
     page.get_by_label("Ask about this project").fill("What is an anomaly?")
     page.get_by_role("button", name="Ask", exact=True).click()
     page.get_by_text("Dashboard data mode:", exact=False).first.wait_for()
+
+
+def test_dashboard_documentation_links(browser_page):
+    address = os.getenv("KWALE_DASHBOARD_TEST_URL")
+    if not address:
+        pytest.skip("Set KWALE_DASHBOARD_TEST_URL to test a live dashboard.")
+    page, _ = browser_page
+    repository = "RichWOkello/kwale-water-pump-digital-twin"
+    source = f"https://github.com/{repository}/blob/main"
+    raw = f"https://raw.githubusercontent.com/{repository}/main"
+    page.goto(address)
+    page.get_by_text("Engineering documentation", exact=False).first.click(timeout=45000)
+    page.get_by_role("combobox", name="Document").click()
+    page.get_by_role("option", name="FUSION_SITE.md").click()
+    expect(page.get_by_role("link", name="Download the native Fusion site archive")).to_have_attribute(
+        "href", f"{raw}/fusion/kwale_mabovo_site.f3d"
+    )
+    expect(page.get_by_role("link", name="Terrain data and attribution")).to_have_attribute(
+        "href", f"{source}/docs/TERRAIN.md"
+    )
+    expect(page.get_by_alt_text("Native Fusion outlet playback through one pump cycle")).to_have_attribute(
+        "src", f"{raw}/docs/screenshots/fusion-site-cycle.gif"
+    )
+    with page.expect_download() as downloaded:
+        page.get_by_role("button", name="Download document").click()
+    original = (ROOT / "docs" / "FUSION_SITE.md").read_text(encoding="utf-8-sig")
+    assert downloaded.value.path().read_text(encoding="utf-8") == original
