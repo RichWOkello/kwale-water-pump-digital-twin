@@ -23,3 +23,5 @@ The native design groups fixed geometry, the reciprocating rod-and-plunger assem
 The F3D preserves the feature timeline, joints, motion link and a borehole centreline section analysis. Enable it in the Fusion Analysis browser. The STEP represents assembled geometry. The browser provides exploded and sectioned views. The independent GLB mesh and section drawing support quick inspection.
 
 [Native Fusion section](screenshots/fusion-section.png) · [Reference section drawing](mechanical-section.svg) · [Bill of materials CSV](bill-of-materials.csv)
+
+The [Fusion site model](FUSION_SITE.md) adds measured Mabovo Mrima surface terrain, a ground cutaway, and a native pump-cycle water visualization to the mechanism.
